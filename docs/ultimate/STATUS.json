@@ -3,7 +3,7 @@
   "date": "2026-11-28",
   "overall": "Partial",
   "productionVersion": "3.47.0",
-  "candidate": "Development phase262 native tone filters and animated dashed shape strokes verified locally; protected deployment receipt pending, public promotion remains gated",
+  "candidate": "Development phase262 native tone filters, animated dashed strokes and named-group parsing verified; runtimeaa8136c pushed with protected Vercel status success, public promotion remains gated",
   "baselineTests": 589,
   "areas": [
     {

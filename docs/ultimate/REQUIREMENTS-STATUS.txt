@@ -436,7 +436,8 @@ manual/Vanessa/native state/history/source/rendering paths.905/905 full units pa
 proofs pass, including real PCM/WAV/MP4, moving/repeated stroke pixels, Undo/Redo
 and device saving/reopening. All fourteen legacy browser suites pass during this phase; final905units and
 the strengthened actual-editor proof additionally verify the late group-ID fix.
-Protected deployment receipt remains pending.
+Runtimeaa8136c pushed; protected Vercel status success. Public3.47.0/aa2f9e7
+remains unchanged; no protection bypass or signed-in hosted acceptance claimed.
 All40 area statuses and1673 original source records/hashes remain; only Filters
 0388 advances Unverified→Partial. Master remains Partial. No paid services, live
 charges or Firebase upgrade; credential/provider/finance/device gates remain.
