@@ -40,6 +40,24 @@
     assert(finite(vibrato.phase)&&vibrato.phase>=0&&vibrato.phase<360,'Pitch vibrato phase must be at least 0 and below 360 degrees.');
     return vibrato;
   }
+  function validateToneFilter(filter){
+    assert(filter&&typeof filter==='object'&&!Array.isArray(filter)&&Object.keys(filter).length===3&&Object.keys(filter).every(key=>['type','cutoffHz','q'].includes(key)),'Use exactly type, cutoffHz and q for the native tone filter.');
+    assert(['lowpass','highpass'].includes(filter.type),'Choose a low-pass or high-pass native tone filter.');
+    assert(finite(filter.cutoffHz)&&filter.cutoffHz>=20&&filter.cutoffHz<=7000,'Tone filter cutoff must be 20–7000 Hz.');
+    assert(finite(filter.q)&&filter.q>=.1&&filter.q<=2,'Tone filter resonance Q must be 0.1–2.');
+    return filter;
+  }
+  // RBJ bilinear-transform low/high-pass biquad, per W3C Audio EQ Cookbook:
+  // https://www.w3.org/TR/audio-eq-cookbook/ . These cutoff/Q bounds are
+  // strictly below Nyquist at every supported synthesis rate. One continuous
+  // transposed direct-form II state filters the mixed source before its original
+  // tanh saturation, amplitude LFO and end fade; no tail or voice is added.
+  // During exact-zero input, discard only state below1e-100 to avoid expensive
+  // subnormal arithmetic in long silence, far below any encoded PCM precision.
+  function toneFilterKernel(filter,sampleRate){
+    const angle=2*Math.PI*filter.cutoffHz/sampleRate,c=Math.cos(angle),alpha=Math.sin(angle)/(2*filter.q),a0=1+alpha,high=filter.type==='highpass',b=(high?1+c:1-c)/2;
+    return {b0:b/a0,b1:(high?-2:2)*b/a0,b2:b/a0,a1:-2*c/a0,a2:(1-alpha)/a0};
+  }
   // Integrate the actual instantaneous frequency ratio exp(beta*sin(theta)).
   // Its Fourier/Bessel series converges rapidly for this <=100-cent range.
   // Six harmonics leave <1e-13 seconds integral error at the supported rates;
@@ -94,6 +112,7 @@
     assert(INSTRUMENTS.includes(pattern.instrument),'Choose a supported native instrument.');
     if(pattern.envelope!==undefined)validateEnvelope(pattern.envelope);
     if(pattern.amplitudeLfo!==undefined)validateAmplitudeLfo(pattern.amplitudeLfo);
+    if(pattern.toneFilter!==undefined)validateToneFilter(pattern.toneFilter);
     if(pattern.pitchVibrato!==undefined){validatePitchVibrato(pattern.pitchVibrato);assert(pitched(pattern),'Pitch vibrato requires bass, piano, pluck or pad. Remove it before choosing percussion.');}
     if(pattern.scaleLock!==undefined){const lock=pattern.scaleLock;assert(lock&&typeof lock==='object'&&!Array.isArray(lock)&&Object.keys(lock).every(k=>['enabled','key','scaleMode'].includes(k))&&typeof lock.enabled==='boolean'&&NOTES.includes(lock.key)&&Object.hasOwn(SCALES,lock.scaleMode),'Use a supported native scale-lock setting.');}
     assert(finite(pattern.duration)&&pattern.duration>=.05&&pattern.duration<=maxDuration,'Pattern duration exceeds the supported range.');
@@ -210,6 +229,11 @@
       if(edit.pitchVibrato===null){assert(p.pitchVibrato!==undefined,'This pattern already has no pitch vibrato. No edit was applied.');delete p.pitchVibrato;}
       else{assert(pitched(p),'Pitch vibrato requires bass, piano, pluck or pad.');const vibrato=validatePitchVibrato(edit.pitchVibrato);assert(!p.pitchVibrato||['clock','rate','depthCents','phase'].some(key=>p.pitchVibrato[key]!==vibrato[key]),'Pitch vibrato already has these settings. No edit was applied.');p.pitchVibrato=clone(vibrato);}
     }
+    else if(edit.operation==='toneFilter'){
+      assert(Object.keys(edit).length===2&&Object.keys(edit).every(key=>['operation','toneFilter'].includes(key)),'Use a supported native tone filter edit.');
+      if(edit.toneFilter===null){assert(p.toneFilter!==undefined,'This pattern already has no tone filter. No edit was applied.');delete p.toneFilter;}
+      else{const filter=validateToneFilter(edit.toneFilter);assert(!p.toneFilter||['type','cutoffHz','q'].some(key=>p.toneFilter[key]!==filter[key]),'Tone filter already has these settings. No edit was applied.');p.toneFilter=clone(filter);}
+    }
     else if(edit.operation==='instrument'){assert(INSTRUMENTS.includes(edit.instrument),'Unknown native instrument.');p.instrument=edit.instrument;}
     else if(edit.operation==='chord'){
       assert(Object.keys(edit).every(key=>['operation','root','quality','inversion','start','duration','velocity','idPrefix'].includes(key)),'Unsupported chord property.');
@@ -300,8 +324,8 @@
     }
     const bytes=new ArrayBuffer(44+length*2),view=new DataView(bytes),ascii=(at,s)=>{for(let n=0;n<s.length;n++)view.setUint8(at+n,s.charCodeAt(n));};
     ascii(0,'RIFF');view.setUint32(4,36+length*2,true);ascii(8,'WAVE');ascii(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);ascii(36,'data');view.setUint32(40,length*2,true);
-    const peaks=Array(480).fill(0),step=Math.max(1,Math.ceil(length/peaks.length));let peak=0,sum=0;
-    for(let i=0;i<length;i++){const tail=Math.min(1,(length-1-i)/(sampleRate*.025)),value=p.amplitudeLfo?Math.tanh(samples[i])*amplitudeLfoGain(p.amplitudeLfo,i/sampleRate,p.bpm)*tail:Math.tanh(samples[i])*tail;peak=Math.max(peak,Math.abs(value));sum+=value*value;peaks[Math.min(peaks.length-1,Math.floor(i/step))]=Math.max(peaks[Math.min(peaks.length-1,Math.floor(i/step))],Math.abs(value));view.setInt16(44+i*2,Math.round(value*32767),true);}
+    const peaks=Array(480).fill(0),step=Math.max(1,Math.ceil(length/peaks.length)),filter=p.toneFilter?toneFilterKernel(p.toneFilter,sampleRate):null;let peak=0,sum=0,z1=0,z2=0;
+    for(let i=0;i<length;i++){let input=samples[i];if(filter){if(input===0&&Math.abs(z1)+Math.abs(z2)<1e-100){z1=0;z2=0;}else{const output=filter.b0*input+z1;z1=filter.b1*input-filter.a1*output+z2;z2=filter.b2*input-filter.a2*output;input=output;}}const tail=Math.min(1,(length-1-i)/(sampleRate*.025)),value=p.amplitudeLfo?Math.tanh(input)*amplitudeLfoGain(p.amplitudeLfo,i/sampleRate,p.bpm)*tail:Math.tanh(input)*tail;peak=Math.max(peak,Math.abs(value));sum+=value*value;peaks[Math.min(peaks.length-1,Math.floor(i/step))]=Math.max(peaks[Math.min(peaks.length-1,Math.floor(i/step))],Math.abs(value));view.setInt16(44+i*2,Math.round(value*32767),true);}
     return {bytes,duration:length/sampleRate,sampleRate,channels:1,frames:length,peaks,peak,rms:Math.sqrt(sum/length)};
   }
   function vlq(number){const output=[number&127];while(number>>=7)output.unshift((number&127)|128);return output;}

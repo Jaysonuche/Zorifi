@@ -28,3 +28,4 @@ main.music-editor-screen.hybrid-music-studio{grid-template-rows:64px auto minmax
 @media(max-width:700px){.native-lfo{padding:8px}.native-lfo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.native-lfo-actions button{flex:1 1 110px}}
 
 .native-vibrato-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.native-vibrato-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.native-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.native-filter-grid{grid-template-columns:minmax(0,1fr)}}

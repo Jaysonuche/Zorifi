@@ -1,0 +1,244 @@
+ZORIFI ULTIMATE — PHASE262 NATIVE FILTERS AND ANIMATED STROKES
+28 November 2026 | Protected development candidate | Master remains PARTIAL
+
+Continues codex/vanessa-openai-production from phase261 runtime
+54fd91a5e952eff9135e0d0e0bc905c5bddc3d29 and documentation
+7d8a4b888153f0eac493daf41fc64dd59aeee984. Existing native editor state,
+timeline tools, source files, local project storage and Undo/Redo remain the
+authority. This phase creates no second editor store or project migration.
+
+The phase261 report remains a dated record. The historical 17November131-page
+PDF is unchanged. The owner README edit remains excluded. This report records
+observed local results separately from pending hosting checks. A passing local
+test or committed source is not full signed-in hosted acceptance.
+
+NATIVE STATIC TONE FILTERS — PART8/10/14/16
+Source: zorifi-native-music.js, zorifi-native-music-workspace.js,
+zorifi-native-music.css and the existing zorifi-native-music-worker.js.
+
+Native patterns optionally store exactly:
+ toneFilter:{type:'lowpass'|'highpass',cutoffHz:20..7000,q:0.1..2}
+The existing music.native.edit API accepts:
+ {edit:{operation:'toneFilter',toneFilter:{type:'lowpass',cutoffHz:800,q:0.7}}}
+Reset uses toneFilter:null and removes the optional pattern field. Invalid
+types, missing/unknown fields, nonfinite values, unsupported limits, identical
+settings, resetting an unconfigured source and locked compositions refuse before
+rendering. All seven native instruments support the filter. Existing synthesis
+sample rates remain22050/44100/48000Hz; cutoff is not silently clamped per rate.
+
+Processing order is explicit:
+ mixed Float32 native source → continuous static biquad → original tanh
+ saturation → existing amplitude LFO → existing source-end fade →16-bit PCM.
+The original notes, ADSR, pitch vibrato, MIDI, instrument/source duration and
+source/timeline clocks remain independent. One Float64 transposed-direct-form-II
+filter state spans the complete source, including gaps between notes. Coefficients
+are calculated once. There is no per-sample object allocation, added synthesis
+voice, duration-sized filter state table or source extension. Filter ringing can
+continue inside the source's existing window; the original ending still reaches
+zero. Resonance may emphasize frequencies and drive the existing nonlinear soft
+saturation. This is not an ideal linear response at every signal level.
+
+During exact-zero input only, state below1e-100 is cleared to avoid expensive
+subnormal arithmetic in long silence. Independent review found this threshold far
+below any16-bit observable effect. A600s low-cutoff/Q2 pair originally took about
+21.4s and took about4.5s after the fix in the measured local unit run. These are
+observed test timings, not a universal device performance guarantee. Configured
+filtering retains the existing finite synthesis/source/voice budgets. Absent and
+reset paths preserve exact legacy PCM, including the other modulation settings.
+
+Primary coefficient reference, verified28November2026:
+Audio EQ Cookbook, W3C Working Group Note8June2021:
+https://www.w3.org/TR/audio-eq-cookbook/
+The implementation uses its low/high-pass bilinear-transform biquad equations.
+Tests independently derive coefficients using tan-half-angle form and run direct
+form I, rather than importing the production coefficient/state helpers.
+
+The Native Instrument Lab now has a collapsed Tone filter section with type,
+cutoff, Q, save and remove controls. One save renders an actual local worker
+source, retains the preceding source as its parent and creates one native Undo
+checkpoint/save through the existing replacement API. Existing trim, rate,
+volume, pan, effects, source protection, crossfade locks and account/session/
+project/history/source guards remain. Manual controls and reviewed outer Vanessa
+use the same operation. Local commands include:
+ Set native lowpass filter cutoff 800 Hz Q 0.7
+ Set native highpass filter cutoff 800 Hz Q 1.1
+ Reset native filter
+The high-pass example is the actual tested outer utterance. Vanessa prepares a
+real review, supports decline/withholding and only reports a completed edit
+after the native audio/source/history/persistence path succeeds.
+
+Nine focused filter units pass. Coverage includes all three rates and coefficient
+extremes against independent PCM within1LSB, small-signal measured frequency
+response, continuous gap state, all seven voices, fifteen-voice resonant output
+bounded by original tanh,600s stability/settling, metadata/MIDI, exact reset,
+malformed/no-op/lock refusal and existing synthesis/work limits. Thirty-six prior
+native music/ADSR/LFO/vibrato focused units also passed during implementation.
+
+The actual-editor browser proof passes manual LP400Hz/Q0.707 and reviewed outer
+Vanessa HP800Hz/Q1.1, decline/withhold/confirm, independent source PCM probes,
+worker/MIDI/source-parent metadata, one Undo/Redo, exact original-byte reset,
+composition/track/crossfade refusal and seven Stop/session/cloud/source/history
+stale-result cases. Saved device media and editable settings reopen correctly.
+Ten light/dark layout cases at320/390/768/1024/1440px fit and their controls are
+actually clickable. The320px screenshot was visually inspected.
+
+Real spectral evidence uses the second-harmonic/fundamental ratio at880/440Hz:
+ source low-pass400Hz/Q0.707:0.11083445;
+ directed high-pass800Hz/Q1.1 offline PCM:1.17575466;
+ actual downloaded48kHz WAV:1.17553964, duration2.5s;
+ decoded actual MP4 audio:1.17284584, duration1.941s for a2s requested range.
+The WAV covers the full2.5s project, including the retained incoming source from
+the crossfade-refusal check. Its range therefore differs deliberately from the
+2s offline probe and MP4. The MediaRecorder timing is not sample-exact. These
+measurements demonstrate the real filtered source through existing media output,
+not universal AAC/browser response or mastering certification.
+Artifacts: artifacts/native-filter-browser.json,
+artifacts/continuation-262-native-filter-browser.log,
+artifacts/native-filter.wav, artifacts/native-filter.mp4 and layout screenshots.
+Browser proof:9 workers observed,0 provider calls,0 JavaScript exceptions.
+
+This is static low/high-pass instrument filtering. It does not complete filter
+envelopes, filter modulation, a general modulation matrix, sample/wavetable
+designers, imported-audio pitch correction, SoundPrint, Sound Fusion, timbre
+transfer or the full Instrument Lab.
+
+EDITABLE DASHED STROKES AND ANIMATED DASH OFFSET — PART25
+Sources: zorifi-motion-graph.js, zorifi-motion-renderer.js,
+zorifi-motion-workspace.js and zorifi-vanessa-professional.js. The shared backend
+proposal validator remains in netlify/functions/_shared/professional-planner.mjs.
+
+The native geometry fields are:
+ strokeDash:[] for a solid stroke, or an even2–16 dash/gap lengths;
+ strokeDashOffset:number within±1000000 local pixels.
+Each stored dash/gap length is1–4096 local pixels and total pattern length cannot
+exceed32768. The native whole-project budget limits131072 estimated paint
+transitions and16384 stored dash segments, including repeated geometry. Existing
+path/layer/key/repeater/morph/canvas bounds remain in force. Conservative control-
+polygon/geometry estimates bound authored path lengths before commit. The tests
+exercise these refusal paths instead of assuming any finite pattern is cheap.
+
+Existing ZorifiMotionGraph.apply operations remain the only state authoring path:
+ shape.set changes a layer's own geometry fields;
+ shape.group updates the explicitly selected existing named group's geometry;
+ animation.keyframe authors strokeDashOffset or group:groupId:strokeDashOffset;
+ expression.set can apply the existing cycle/ping-pong loop to offset keys;
+ animation.copy/animation.retime and existing nested clocks retain these channels.
+Reviewed Vanessa uses existing motion.edit with operation and bounded dataJson.
+The professional classifier now recognizes stroke/dash vocabulary, so the actual
+tested instruction reaches the reviewed native tool plan. No arbitrary state or
+script injection is introduced. A new shared-backend unit verifies validated
+dash proposals and refusals through the real schema/native validator boundary.
+
+Offset keys use supported bounded monotone easing and0–1 temporal Bezier handles.
+The same containing-composition clock is used for main and named-group channels,
+including nesting, retiming and supported key loops. Clearing strokeDash to[]
+restores solid paint while retaining offset animation for later dashed use.
+Original fill, path/Bezier vertices, geometry and timeline timing stay editable.
+
+Unsupported combinations refuse atomically:
+ -non-default Trim Paths start/end/offset with dashed paint;
+ -Trim Paths keys or expressions on that dashed channel, even if base values
+  currently look like a full stroke;
+ -expressions on dimensions of dashed geometry;
+ -nonfinite/out-of-range offsets, unsafe interpolation and excess paint/metadata.
+Users must reset/remove the conflicting trim controls before using dashes.
+No automatic trim/dash phase reconstruction, topology workaround or geometric
+approximation is silently substituted. General AE/plugin parity remains absent.
+
+The public native Canvas painter originally risked leaving dash state on its
+caller. Dashed strokes now save the drawing state and restore it in try/finally,
+including a thrown painting operation. Existing solid-stroke painting behavior
+remains intact. A focused regression checks caller state cleanup explicitly.
+
+The Motion Scenes panel adds a collapsed dashed-stroke form for main geometry or
+an explicit named group. It validates lengths, offset and stroke fields, rejects
+no-op saves and keeps the existing tool layout usable on small screens. Manual
+and reviewed Vanessa edits use one Undo/save, with shared locks, stale revision,
+source/library/authentication checks and storage rollback. No second animation
+store or noneditable raster substitute is added.
+
+Fourteen focused dash units and one shared-backend unit pass. They exercise
+geometry/field/key validation, main/group channel values, nesting/copy/retime/key
+loops, shape/path/fill preservation, solid restoration, paint and metadata budgets,
+trim/dimension-expression refusal and Canvas drawing-state cleanup.
+
+Named-group correctness: the native identifier validator permits colons inside
+group IDs. The old group-property parser split at the first colon: accent:line
+stored offset5 but evaluated0, and its key loop was refused. Parsing at the final
+property separator now retains the complete existing group ID. Native data is not
+migrated. A new unit verifies stored/base/keys/bounds/loop and independent groups;
+the strengthened actual-editor proof uses accent:line, authors its keys through
+the visible control and checks static5/interpolated15 plus independent blue-stroke
+pixels. Existing ordinary group identifiers keep their previous behavior.
+
+The actual-editor proof passes manual and outer reviewed Vanessa changes, decline
+and confirm with two authenticated local fixture turns, main/group repeated motion,
+no-op and conflicting trim refusal, Undo/Redo/save/reopen and light/dark320–1440px
+controls. Straight-line dash interiors are checked against an independent phase
+oracle, excluding only points within1.5px of paint boundaries where rasterization
+and antialiasing are implementation dependent. This is an explicit evidence
+window, not a claim of bit-identical antialiased edges on all Canvas engines.
+
+A real encoded/decoded320×180 MP4 is2.0382s. At0.2s,0.7s and1.2s, all74/74
+independently classified interior samples match the expected moving pattern in
+each decoded frame. This verifies actual output pixels beyond a mocked render
+receipt. Artifact: artifacts/native-stroke-dashes-browser.json and the matching
+phase262 browser log. Live provider calls0; JavaScript exceptions0. Fixture
+transport is not production-model or physical-device certification.
+
+FULL LOCAL VERIFICATION / STILL-PENDING ACCEPTANCE
+905/905 full-suite unit tests pass,0 failures/skips:
+ 881 previous +9 native-filter +14 stroke-dash +1 backend-dash tests.
+Both actual new-feature browser suites pass with the measured evidence above.
+All fourteen broader browser regression scripts passed during this phase: the51
+registered tools; professional Stage2 and Vanessa production in Chromium/WebKit;
+native vibrato/LFO/ADSR; Trim Paths, morph, repeater and animation copy; offline
+remaps; shared bridge scopes; crossfades; and named offline-cache retention.
+Early scripts loaded before the late group-ID parsing correction. The correction
+is additionally verified by the final905-unit run,72 focused motion units and
+the strengthened actual-editor dash proof. No claim of rerunning every legacy
+browser on that final parser change is made. Stage2 live/replay flags were0.
+
+Worker, HTML and named app-cache references move together to phase262, including
+the native engine, workspace, stylesheet, worker import and motion/professional
+scripts. Critical exact-URL integrity guards remain active. Final syntax/reference
+count is489 source files/341 browser-cache references; the final inspection
+receipt will be recorded below. Offline credential-shape scanning found0 blockers,
+0 review findings and0 read errors; it cannot verify external key revocation.
+Observed build:173 web files plus assets;14672 approved strings from126 sources.
+
+All40 master areas and1673 original raw source rows/text/source metadata/hashes
+remain. Only raw Filters row0388 advances Unverified→Partial. Other raw statuses
+and all area statuses stay unchanged. Overall master remains Partial. Static
+filters and dash animation do not certify a complete Instrument Lab, arbitrary
+modulation, full AE/DAW, universal device/export quality or remaining master areas.
+
+RELEASE, COST AND ROLLBACK GATES
+Commit/push and protected Vercel deployment receipts remain pending. Root must
+re-observe public release metadata before claiming the final hosting result.
+Previous observed public production:3.47.0 Beta /
+aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb, https://zorifi.vercel.app/ .
+Protected development preview remains the authorized destination:
+https://zorifi-git-codex-vanessa-openai-production-zorifi.vercel.app
+No hosting-protection bypass, full signed-in hosted acceptance or public
+promotion follows from local browser fixtures or source changes.
+
+No paid provider calls, new paid services, live prices/charges or Firebase
+upgrade are enabled. Spark and the shared£15 monthly AI ceiling remain. The
+previously exposed key's external revocation remains unverified. No exposed key
+is used by these tests or source changes. Credential remediation, replacement
+provider/model access, privileged hosted finance/all-provider reservations,
+approved pricing/licensing and physical-device/high-resolution acceptance remain
+open. Draft PR1 must stay open/draft/unmerged/unpromoted.
+
+Rollback candidate is prior tested phase261 runtime
+54fd91a5e952eff9135e0d0e0bc905c5bddc3d29 (documentation7d8a4b888153f0eac493daf41fc64dd59aeee984).
+Back up device projects and media before reverting. Existing rendered filtered
+WAVs remain ordinary media, but older native engines cannot edit toneFilter or
+reproduce its synthesis. Older motion graphs/painters may ignore dashed fields
+or reject dash-offset animation, and saving unknown metadata in older versions
+cannot be guaranteed to retain it. Sources/Undo/recoverable data are not deleted.
+
+FINAL REGRESSION / COMMIT / HOSTING RECEIPT — PENDING ROOT
+Append only observed final regression, integrity, secret-scan, commit and hosting
+results here. No final deployment or external acceptance is invented above.
