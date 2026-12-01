@@ -273,3 +273,15 @@ browser scripts passed with the late group-ID boundary disclosed in the report.
 Build173files/14672strings/126sources; offline secret scan0 findings/readerrors.
 No public promotion, provider/physical-device certification or paid activation.
 Draft PR1 remains unmerged and owner README is excluded. Next commit is docs only.
+
+
+30 NOVEMBER 2026 - PHASE263
+Phase263: Optional filterLfo {waveform,clock,rate,depthOctaves,phase} adds source-clock sine/triangle cutoff movement through existing music.native.edit, manual controls and reviewed outer Vanessa. It requires a static toneFilter; free0.05-20Hz or existing beat periods, depth0-4 octaves and phase0<=degrees<360 must keep the whole downward sweep>=20Hz without clamping. Positive depth uses a continuous per-sample trapezoidal state-variable filter before existing saturation/LFO/end fade; no extra voices/table/tail. Absent/zero/reset preserves exact static RBJ PCM. Eleven new units, independent nodal PCM/Cayley stability and actual worker/WAV/MP4/Undo/reopen/locks/Stop/stale/10-layout proofs pass with no provider calls. Dense600s48kHz pad benchmark16.146s/RSS217333760 bytes is one host observation, not device certification. Filter envelopes/general modulation routing/SoundPrint/timbre transfer remain incomplete.
+Phase263: Combined dashed Trim Paths now supports one certified nonwrapped interval on editable cubic paths, unrounded closed rectangles/grids and supported polygon/star geometry via existing shape/group/key/loop/native reviewed actions. Native ellipses/rounded rectangles need explicit conversion; wrapped families, unsupported rounded animation and non-loop trim expressions refuse before commit. Adaptive chord/control-polygon enclosures plus prefix inversion keep mathematical source-arc/endpoint error within0.05 local units;32-depth/16777216-node/project and32768-control-coordinate bounds are precharged over supported key/morph families. Zero-handle line class supports HD rectangles; per-draw cache shares preparation across copies. New partial straight traces use certified lineTo; genuine curves and legacy/full branches remain. Fourteen geometry units plus shared backend acceptance and actual main/group/key/outer Animate/Undo/reopen/8-layout/MP4 proof pass; all9 translucent cap/join alpha oracles are exact. Longpath normalized-seam guard and Animate request routing were repaired. This is bounded geometry, not universal output-pixel accuracy, wrapped dash composition or full AE parity.
+Full931/931 unit run passes,0 failures/skips; both actual feature browser proofs
+pass. All16 legacy regressions pass with unchanged runtime hashes;494syntax/
+341refs,173webfiles/14737strings/126sources and offline credential scan0findings
+are verified. Protected hosting/final PDF receipts follow after observation.
+All40 areas/1673 raw texts/statuses/five source hashes remain; no status advances.
+Owner README is excluded; no paid services/charges/Firebase upgrade. See
+CONTINUATION-2026-11-30-PHASE263.txt.

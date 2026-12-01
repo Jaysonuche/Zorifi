@@ -1,0 +1,201 @@
+ZORIFI ULTIMATE - PHASE 263
+30 November 2026 | Native filter modulation, combined stroke trimming and report
+Master specification remains PARTIAL
+
+This phase continues the existing codex/vanessa-openai-production branch from
+phase262 runtime aa8136cb54c10d861f9767a10cb8c6d15974e9ca and documentation
+ba09e219549d93ae910397c8721fb362b7e9d3a1. The existing editor state, original
+media, native history and device persistence remain authoritative. No duplicate
+editor store, project migration, new paid provider or Firebase upgrade is added.
+The owner's pre-existing README edit remains outside these commits.
+
+NATIVE FILTER MODULATION - PARTS 8, 10, 14 AND 16
+Sources: zorifi-native-music.js, zorifi-native-music-workspace.js,
+zorifi-native-music.css and the existing synthesis worker.
+
+Optional pattern.filterLfo contains exactly:
+ {waveform:'sine'|'triangle',clock:'hz'|'beats',rate,depthOctaves,phase}
+The existing music.native.edit action accepts:
+ {edit:{operation:'filterLfo',filterLfo:{waveform:'sine',clock:'hz',rate:2,
+   depthOctaves:2,phase:0}}}
+Reset uses filterLfo:null. A static toneFilter is required. Remove its modulation
+before removing that filter. Changing the base cutoff to an incompatible value
+refuses instead of silently clipping the modulation range.
+
+Free rate is0.05-20Hz. Tempo periods use the existing0.125/0.25/0.5/1/2/4/8/16
+quarter-note source beats; at200BPM the shortest period is26.6667Hz. Depth is0-4
+octaves and phase is0 <= degrees <360. The complete sweep must stay at or above
+20Hz and never exceeds the static base cutoff, which remains20-7000Hz with
+Q0.1-2. Cutoff follows base*2^(-depth*amount), where amount is a source-clock
+sine/triangle value from0 to1. The clock continues across notes and silent gaps.
+
+For positive depth the engine solves a trapezoidal state-variable filter at each
+sample. It does not interpolate arbitrary direct-form biquad coefficients. Two
+continuous integrator states precede the existing tanh saturation, amplitude LFO
+and source-end fade. A finite-state check runs before successful PCM output.
+Exact-zero input clears only states below1e-100 to avoid subnormal stalls.
+Absent, zero-depth and reset retain the existing static RBJ arithmetic and exact
+original PCM. Notes, ADSR, vibrato, MIDI, trims, source duration and mixer remain.
+No added voices, source tail or duration-sized modulation table is allocated.
+
+Primary equation reference: Andrew Simper, Cytomic, 2013, updated2016:
+https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf
+Independent review derived the zero-input Cayley state map with fixed k=1/Q
+and positive changing cutoff conductance. Its symmetric continuous generator is
+negative semidefinite, so each discrete step contracts the integrator-state norm.
+The bounded input map and finite existing source length also bound driven state.
+This is an algebraic inference checked against an independent two-node solver,
+not a claim that soft saturation can hide an unstable filter.
+
+Manual collapsed Filter LFO controls and outer Vanessa use the same source
+replacement/parent history, worker, one Undo/save and lock/crossfade/scope guards.
+Examples: Set native filter LFO sine 2 Hz depth 2 octaves phase 0 degrees;
+Set native filter LFO triangle every 1 beat depth 1 octave; Reset native filter LFO.
+Off-control defaults stay within the base cutoff's usable range, including
+fractional cutoffs close to20Hz. Explicit values are validated, not clamped.
+
+Eleven new focused units pass. They cover independent per-sample nodal PCM within
+one16-bit LSB at all three synthesis rates, both modes/waves, extreme cutoff/Q/
+depth/tempo/phase, zero-input contraction, later notes/gaps, all seven voices,
+exact static reset, malformed/orphan/no-op/lock refusal and existing work limits.
+An observed sustained600s/48kHz pad benchmark processed28.8 million frames in
+16.1461754s with217333760 bytes process RSS on this Windows/Node host. This is
+one actual benchmark, not physical-device/UI performance certification.
+
+The actual editor proof passes manual and reviewed outer Vanessa operations,
+decline/withhold/confirm, independent source PCM, source parents/MIDI/history,
+Undo/Redo, exact reset, reopening, locks/crossfades and seven Stop/stale scope
+cases. Ten light/dark320-1440px layouts pass with real clickable controls.
+Real spectral motion at880/440Hz: offline ratio0.0901867 ->0.3237265;
+downloaded WAV0.0902025 ->0.3238647; decoded MP4 audio0.0906623 ->0.3192268.
+The WAV is2.5s; the requested2s MP4 decodes to1.941s. Their tested ranges differ
+because the WAV includes a retained incoming source. MediaRecorder is not sample
+exact. Ten workers, zero provider calls and zero browser exceptions were observed.
+Evidence: artifacts/native-filter-lfo-browser.json and
+artifacts/native-filter-lfo-performance.json, with matching phase263 logs.
+
+Remaining: filter envelopes, arbitrary routing/modulation matrices, sample and
+wavetable design, SoundPrint, Sound Fusion, timbre transfer and full Instrument Lab.
+
+COMBINED TRIM PATHS AND DASHED STROKES - PART 25
+Sources: zorifi-motion-graph.js, zorifi-motion-renderer.js,
+zorifi-motion-workspace.js, zorifi-vanessa-professional.js and the shared backend
+professional-planner.mjs. Existing shape.set/shape.group, animation.keyframe,
+expression.set and reviewed motion.edit remain the authoring APIs.
+
+The bounded new combination draws one continuous nonwrapped trimmed interval
+while retaining dash phase relative to the original path. Fill, vertices,
+Bezier handles, groups, colon-containing group IDs, nested clocks, copy/retime
+and supported key loops remain editable. The native full-dash and nondashed
+legacy trim paths keep their existing rendering paths.
+
+Supported partial combinations: editable cubic paths, unrounded closed rectangle/
+grid shapes and supported polygon/star geometry. Native ellipses and rounded
+rectangles need explicit conversion to editable paths because their native dash
+origins differ from the existing cubic conversion. Animated rounded polygon/star
+dimensions, animated path roundness and rounded morph combinations refuse.
+Wrapped/origin-crossing combined intervals and non-loop trim expressions refuse
+before commit; a renderer does not silently restart dash phase or double alpha.
+Ordinary nondashed wrapping and full untrimmed dashes remain available.
+
+DASH_TRIM_LIMITS are shared with the backend catalogue:
+ gap0.025 local pixels; phaseError0.05; endpointSpan0.005;
+ depth32; project work16777216 nodes; control coordinate magnitude32768.
+Existing dash segment/paint, path/morph/key/repeater and canvas budgets remain.
+These are local geometry units, not universal output-pixel guarantees after
+scaling, projection, antialiasing, browser flattening or video compression.
+
+Adaptive subdivision encloses each cubic's length between chord and control-
+polygon sums. Certified prefix bisection inverts source distance, including a
+straight cubic with zero endpoint handles and nonuniform parameter speed.
+The midpoint length/prefix and remaining endpoint-span errors stay inside the
+declared0.05 local-unit window, with a small floating-point allowance.
+Primary enclosure reference: Jens Gravesen, Computational Geometry,1997:
+https://www.sciencedirect.com/science/article/pii/0925772195000542
+
+Precommit work bounds use second-derivative maxima over the whole supported
+key/morph family, not a few sampled frames. Independent key ranges certify that
+the trim window cannot cross the seam. Native keys replace unused base values
+in those ranges. Exactly zero-handle line segments have a proven fast class,
+so1920x1080 rectangles and a2560px width key are supported without a fictitious
+expensive curve charge. Arc preparation is cached per geometry within one draw
+and reused for repeater copies and clean matte rendering.
+
+Review found and repaired a normalized seam tolerance defect: a131006464px test
+path and tiny offset could previously lose0.655px when the result was clamped.
+Combined seam checks now use8*Number.EPSILON rather than the general1e-8 motion
+tolerance. An adversarial atomic refusal test covers the original reproduction.
+Unsupported wrapped alpha/joins are deliberately excluded, following native
+Canvas path-stroking semantics:
+https://html.spec.whatwg.org/multipage/canvas.html#trace-a-path
+
+The real-editor alpha oracle exposed a native flattening difference for straight
+cubic pieces. The new partial path now emits geometry-exact line segments only
+when they are certified monotone-collinear. Genuine curves retain their cubic
+controls. Full/legacy branches remain unchanged. The cap/join and opacity checks
+are retained; their thresholds are not loosened to hide a render mismatch.
+
+The natural imperative 'Animate the dashed stroke and its trim reveal together.'
+also exposed a routing omission. Animate now enters the existing reviewed
+professional planner while question, editor-view and music guards remain.
+The backend catalogue advertises actual DASH_LIMITS and DASH_TRIM_LIMITS and
+validates proposals against the same native graph. A proposal is not a completed
+edit; scope validation, user review, postconditions, history and persistence remain.
+
+ACTUAL COMBINED EDITOR / FULL UNIT VERIFICATION
+The final actual-editor proof passes manual main/group controls, real key authoring,
+the exact Animate utterance through outer Vanessa, decline/confirm, native history,
+Undo/Redo, saving/reopening and eight light/dark320-1440px layouts. All nine
+translucent cap/join oracle cases have zero per-pixel alpha error against the
+independent native line oracle. Arc preparation is shared across64 repeated copies.
+The decoded320x180 MP4 is3.0369s for a3s request; expected interior
+samples match64/64,64/64 and56/56 at0.5/1.5/2.5s. Two authenticated fixture
+requests, zero live-provider calls and zero browser exceptions were observed.
+Native raster boundaries and compressed edges remain outside universal precision
+claims. Evidence: artifacts/native-dash-trim-browser.json and phase263 logs.
+
+Final full unit run:931/931 passed,0 failures/skips (905 previous +11 filter
+modulation +14 combined geometry +1 shared backend). Old combination-refusal
+assertions were intentionally replaced with supported-authoring and invalid-bound
+checks; no existing test case or editing feature was removed.
+All16 legacy browser suites passed, including51 registered tools, professional
+Stage2/Vanessa in Chromium/WebKit, static filters/vibrato/LFO/ADSR, original dashes/
+Trim Paths/morph/repeater/copy, offline remaps, bridge scopes, crossfades and named
+cache retention. All16 critical runtime-file hashes stayed unchanged across every
+suite. Live providers/replay were disabled; authentication/transport used fixtures.
+Integrity passed494 syntax files and341 browser-cache references. Build:173 web
+files plus assets,14737 approved strings from126 sources. Offline source/history/
+build credential-shape scan:0 blockers,0 review findings,0 read errors. This scan
+cannot determine whether an external credential was revoked. Protected hosting
+and the final rendered PDF receipt follow after actual observation.
+
+REQUIREMENTS, REPORTING AND RELEASE BOUNDARIES
+The inventory retains all40 areas,1673 original requirement rows, original source
+text and five source hashes. All individual and area statuses stay unchanged:
+filter/LFO/advanced-motion areas were already Partial. This phase adds bounded
+evidence, not blanket completion. Finance/subscriptions/payment activation,
+replacement provider access/licensing, physical-device/high-resolution acceptance
+and the broader master specification remain unfinished or blocked as listed.
+
+The refreshed PDF is a current record plus clearly dated continuation/history
+appendices and the original17November report. It covers recoverable repository
+history and available evidence, not lost uncommitted work or inaccessible external
+conversations. Every final PDF build is verified separately after rendering;
+artifacts/implementation-update-pdf-check.json identifies the actual file hash,
+page coverage and observed QA results. The delivered download must pass those
+checks. The original historical PDF is preserved; old results are not relabelled current.
+
+No paid provider call, new service, live price/charge or Firebase upgrade is enabled.
+Spark and the shared GBP15 monthly AI ceiling remain. Previously exposed-key
+revocation remains externally unverified. Public promotion remains gated.
+Last observed public baseline:3.47.0 Beta /aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb,
+https://zorifi.vercel.app/ . Authorized release destination is the protected
+development preview; hosting authentication is not bypassed. Local auth/model
+fixtures do not certify live providers or a full signed-in hosted session.
+
+Rollback candidate: phase262 runtime aa8136cb54c10d861f9767a10cb8c6d15974e9ca.
+Back up device projects/media first: older engines cannot edit filterLfo or render
+the new partial combined strokes. Rendered WAVs remain ordinary media, but older
+saves are not guaranteed to retain unknown metadata. Original media is not deleted.
+
+OBSERVED COMMIT / HOSTING / PDF RECEIPT - PENDING

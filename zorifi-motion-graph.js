@@ -113,7 +113,7 @@
     if(!g?.strokeDash?.length)return;
     totals.segments+=g.strokeDash.length;if(totals.segments>DASH_LIMITS.metadata)fail('The project exceeds16384 stored dash segments.');
     const prefix=groupId?'group:'+groupId+':':'',trim=groupId?['trimStart','trimEnd','trimOffset']:['shapeTrimStart','shapeTrimEnd','shapeTrimOffset'];
-    if((g.trimStart??0)!==0||(g.trimEnd??100)!==100||(g.trimOffset??0)!==0||trim.some(key=>clip.keyframes?.[prefix+key]?.length||clip.motion?.expressions?.[prefix+key]))fail('Remove Trim Paths keys/expressions and reset trim start/end/offset before using dashed strokes. Combined trim/dash phase is not supported.');
+    dashTrimBudget(g,clip,owner,groupId,totals);
     let width=g.width??400,height=g.height??240;
     if(!groupId)for(const [property,field,min,max]of [['shapeWidth','width',.01,20000],['shapeHeight','height',.01,20000],['shapeRoundness','roundness',0,10000]]){
       if(clip.motion?.expressions?.[property])fail('Dashed geometry dimensions cannot use expressions. Use bounded dimension keys.');
@@ -125,6 +125,72 @@
     const repeatKey=groupId?prefix+'repeatCount':'shapeRepeatCount',copies=!g.repeater||g.repeater.enabled===false?1:clip.keyframes?.[repeatKey]?.length||clip.motion?.expressions?.[repeatKey]?64:g.repeater.count??3;
     totals.transitions+=(Math.ceil(length/Math.min(...g.strokeDash))+2)*copies;
     if(!Number.isFinite(totals.transitions)||totals.transitions>DASH_LIMITS.transitions)fail('Dashed strokes exceed the131072-transition project paint budget. Increase dash lengths or reduce paths/copies.');
+  }
+
+
+  const DASH_TRIM_LIMITS=Object.freeze({gap:.025,phaseError:.05,endpointSpan:.005,depth:32,work:16777216,coordinate:32768});
+  const bezierMix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+  function splitCubic(curve,t){const [a,b,c,d]=curve,ab=bezierMix(a,b,t),bc=bezierMix(b,c,t),cd=bezierMix(c,d,t),abc=bezierMix(ab,bc,t),bcd=bezierMix(bc,cd,t),middle=bezierMix(abc,bcd,t);return [[a,ab,abc,middle],[middle,bcd,cd,d]];}
+  function cubicBounds(c){const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lower=distance(c[0],c[3]),upper=distance(c[0],c[1])+distance(c[1],c[2])+distance(c[2],c[3]);return {lower,upper,gap:Math.max(0,upper-lower)};}
+  function cubicCurvatureBound(c){return 6*Math.max(Math.hypot(c[2].x-2*c[1].x+c[0].x,c[2].y-2*c[1].y+c[0].y),Math.hypot(c[3].x-2*c[2].x+c[1].x,c[3].y-2*c[2].y+c[1].y));}
+  function strokeCurves(g){const points=geometryPath(g),count=g.closed===false?points.length-1:points.length;return Array.from({length:count},(_,i)=>{const a=points[i],b=points[(i+1)%points.length],out=a.out||[0,0],into=b.in||[0,0];return [{x:a.x,y:a.y},{x:a.x+out[0],y:a.y+out[1]},{x:b.x+into[0],y:b.y+into[1]},{x:b.x,y:b.y}];});}
+  function checkDashTrimCoordinates(curves){for(const c of curves)for(const point of c)for(const axis of ['x','y'])finite(point[axis],'Combined dash/trim control coordinate',-DASH_TRIM_LIMITS.coordinate,DASH_TRIM_LIMITS.coordinate);}
+  function trimFamily(g,clip,groupId){
+    const prefix=groupId?'group:'+groupId+':':'',names=groupId?['trimStart','trimEnd','trimOffset']:['shapeTrimStart','shapeTrimEnd','shapeTrimOffset'];
+    const effective=(i,fallback)=>{const keys=clip.keyframes?.[prefix+names[i]]||[];return keys.length?keys.map(key=>key.value):[fallback];},s=effective(0,g.trimStart??0),e=effective(1,g.trimEnd??100),constantSpan=Math.min(...s)===Math.max(...s)&&Math.min(...e)===Math.max(...e),ignoreOffset=constantSpan&&(Math.abs(e[0]-s[0])===100||e[0]===s[0]);
+    return ['trimStart','trimEnd','trimOffset'].map((field,i)=>{if(i===2&&ignoreOffset)return {min:0,max:0};const property=prefix+names[i],base=g[field]??(field==='trimEnd'?100:0),min=field==='trimOffset'?-1e7:0,max=field==='trimOffset'?1e7:100,keys=clip.keyframes?.[property]||[];finite(base,'Combined trim '+field,min,max);for(const key of keys){finite(key.value,'Combined trim key',min,max);if(!MORPH_EASINGS.includes(key.easing||'linear'))fail('Combined dash/trim keys need supported monotone easing.');if(key.bezier&&(!Array.isArray(key.bezier)||key.bezier.length!==4||key.bezier.some(value=>typeof value!=='number'||!Number.isFinite(value)||value<0||value>1)))fail('Combined dash/trim Bezier handles must stay inside0–1.');}const expression=clip.motion?.expressions?.[property];if(expression&&expression.type!=='loop')fail('Combined dash/trim accepts bounded keys and cycle/ping-pong loops, not other trim expressions.');const values=keys.length?keys.map(k=>k.value):[base];return {min:Math.min(...values),max:Math.max(...values)};});
+  }
+  function dashTrimBudget(g,clip,owner,groupId,totals){
+    if(!g?.strokeDash?.length)return;const [start,end,offset]=trimFamily(g,clip,groupId);
+    // Constant full/empty spans retain the exact previous native painter and do
+    // not measure a path. Otherwise certify one interval for every future key.
+    if(start.min===start.max&&end.min===end.max&&(Math.abs(end.min-start.min)===100||end.min===start.min))return;
+    const period=Math.floor(offset.min/360),phaseMin=offset.min/360-period,phaseMax=offset.max/360-period;
+    if(start.max>end.min||Math.floor(offset.max/360)!==period||!(phaseMax+end.max/100<=1+8*Number.EPSILON||phaseMin+start.min/100>=1-8*Number.EPSILON))fail('Combined dashed Trim Paths requires one non-wrapped interval for the whole key range. Split the layer or keep the trim window away from the original path seam.');
+    const key=(name)=>groupId?[]:clip.keyframes?.[name]||[],maximum=(name,fallback)=>Math.max(fallback,...key(name).map(frame=>frame.value)),width=maximum('shapeWidth',g.width??400),height=maximum('shapeHeight',g.height??240),roundness=maximum('shapeRoundness',g.roundness??0);
+    let variants;
+    if(['rectangle','grid'].includes(g.type)&&g.closed===false)fail('Combined dashed trim on rectangle/grid needs a closed shape; convert to an editable path for an open outline.');
+    if(g.type==='ellipse'||['rectangle','grid'].includes(g.type)&&roundness>0)fail('Convert the ellipse or rounded rectangle to an editable path before combining dashes and partial trim; native primitive dash origins differ.');
+    if(g.type==='path'){
+      if(key('shapeRoundness').length)fail('Combined path dashes/trim does not support animated path roundness. Bake rounded corners into editable vertices first.');
+      if(owner?.pathMorph&&g.roundness)fail('Set path roundness to zero before combining morph, dashes and trim; existing Bezier handles stay editable.');
+      variants=[g,...(owner?.pathMorph?.keys||[]).map(frame=>({...g,points:frame.points,closed:frame.closed}))].map(strokeCurves);
+    }else{
+      if(roundness>0&&(key('shapeWidth').length||key('shapeHeight').length||key('shapeRoundness').length))fail('Convert animated rounded polygons or stars to editable paths before combining dashes and trim.');
+      variants=[strokeCurves({...g,width,height,roundness})];
+    }
+    variants.forEach(checkDashTrimCoordinates);const count=variants[0].length,epsilon=DASH_TRIM_LIMITS.gap/Math.max(1,count);let work=256;
+    for(let i=0;i<count;i++){
+      // Zero handles stay monotone straight under every vertex morph; these
+      // curves need no subdivision but still invert by prefix length.
+      const straight=variants.every(v=>v[i][0].x===v[i][1].x&&v[i][0].y===v[i][1].y&&v[i][2].x===v[i][3].x&&v[i][2].y===v[i][3].y);
+      const m=straight?0:Math.max(...variants.map(v=>cubicCurvatureBound(v[i]))),depth=Math.max(0,Math.ceil(Math.log2(Math.max(1,m/epsilon))));
+      if(depth>DASH_TRIM_LIMITS.depth)fail('Combined dash/trim subdivision depth exceeds the supported bound. Simplify the path.');
+      work+=3*(2**(depth+1)-1);
+    }
+    totals.trimWork=(totals.trimWork||0)+work;if(totals.trimWork>DASH_TRIM_LIMITS.work)fail('Combined dashed Trim Paths exceeds the16777216-node project precision budget. Simplify curves or reduce combined layers.');
+  }
+  // Gravesen's chord/control-polygon enclosure bounds exact cubic arc length:
+  // https://doi.org/10.1016/0925-7721(95)00054-2 . For an interval h, the polygon
+  // gap is <=M*h*h with M=max|B''| (the triangle/Jensen bound is4*M*h*h/9).
+  // Giving each leaf epsilon*h therefore completes by ceil(log2(M/epsilon)).
+  // Matching morph second differences are affine, so endpoint maxima certify
+  // the whole monotone family, rather than sampling a few intermediate frames.
+  function trimmedDashedStroke(g){
+    validateGeometry(g);
+    const start=Math.max(0,Math.min(100,g.trimStart??0)),end=Math.max(0,Math.min(100,g.trimEnd??100)),delta=end-start;
+    if(Math.abs(delta)===100)return {full:true,parts:[],starts:[]};if(delta===0)return {full:false,parts:[],starts:[]};
+    const span=(delta<0?delta+100:delta)/100,mod=v=>(v%1+1)%1,from=mod(start/100+(g.trimOffset??0)/360),to=from+span;
+    if(delta<0||to>1+8*Number.EPSILON)fail('Combined dashed trim cannot cross the original path seam.');
+    if(g.type==='ellipse'||['rectangle','grid'].includes(g.type)&&((g.roundness||0)>0||g.closed===false))fail('Convert this primitive to an editable path before combining dashes and partial trim.');
+    const curves=strokeCurves(g);checkDashTrimCoordinates(curves);const epsilon=DASH_TRIM_LIMITS.gap/Math.max(1,curves.length);let visits=0;
+    const tick=()=>{if(++visits>DASH_TRIM_LIMITS.work)fail('Combined dash/trim exceeded its bounded arc work.');};
+    function measure(c,width=1,depth=0){tick();const bounds=cubicBounds(c);if(bounds.gap<=epsilon*width+1e-12)return bounds;if(depth>=DASH_TRIM_LIMITS.depth)fail('Combined dash/trim could not reach its bounded arc precision.');const [a,b]=splitCubic(c,.5),left=measure(a,width/2,depth+1),right=measure(b,width/2,depth+1);return {lower:left.lower+right.lower,upper:left.upper+right.upper,gap:left.gap+right.gap};}
+    const measured=curves.map(curve=>{const bounds=measure(curve);return {curve,...bounds,length:(bounds.lower+bounds.upper)/2};}),total=measured.reduce((sum,c)=>sum+c.length,0);if(total<EPS)return {full:false,parts:[],starts:[],total,visits};
+    function locate(c,distance,width=1,t0=0,t1=1,depth=0){tick();const bounds=cubicBounds(c);if(distance<=0)return t0;if(distance>=bounds.upper)return t1;if(bounds.upper<=DASH_TRIM_LIMITS.endpointSpan)return (t0+t1)/2;if(depth>=DASH_TRIM_LIMITS.depth)fail('Combined dash/trim endpoint precision exhausted its bound.');const [a,b]=splitCubic(c,.5),left=measure(a,width/2,depth+1),length=(left.lower+left.upper)/2,middle=(t0+t1)/2;return distance<=length?locate(a,distance,width/2,t0,middle,depth+1):locate(b,distance-length,width/2,middle,t1,depth+1);}
+    const lo=from*total,hi=Math.min(1,to)*total,part=[];let prefix=0;
+    for(const segment of measured){const left=Math.max(lo,prefix),right=Math.min(hi,prefix+segment.length);if(right-left>EPS){const t0=left<=prefix?0:locate(segment.curve,left-prefix),t1=right>=prefix+segment.length?1:locate(segment.curve,right-prefix);let c=t0>0?splitCubic(segment.curve,t0)[1]:segment.curve;if(t1<1)c=splitCubic(c,(t1-t0)/Math.max(EPS,1-t0))[0];part.push(c);}prefix+=segment.length;}
+    return {full:false,parts:part.length?[part]:[],starts:part.length?[lo]:[],total,gap:measured.reduce((sum,c)=>sum+c.gap,0),visits};
   }
 
   function validateMask(mask){
@@ -281,5 +347,5 @@
     }
     synchronizeTimingCaptions(project,draft);validateGraph(draft);const evaluated=evaluate(draft,options.time??p.time??0);if(evaluated.errors.length)fail(evaluated.errors[0].message);project.clips=draft.clips;if(action.command==='project.settings'){for(const key of ['frameWidth','frameHeight','ratio','duration','currentProject','creatorSettings'])if(own(draft,key))project[key]=draft[key];}if(own(draft,'selected'))project.selected=draft.selected;return {...result,validation:evaluated.validation};
   }
-  return Object.freeze({VERSION,MAX_LAYERS,MAX_DEPTH,MAX_KEYS,effectSpecs,numericDefaults,transformProperties,isLocked,validateGraph,validateExpression,LOOP_MODES,loopProperties,REPEATER_DEFAULTS,REPEATER_CHANNELS,MAX_REPEATED_COPIES,DASH_LIMITS,MORPH_LIMITS,MORPH_EASINGS,validatePathMorph,samplePathMorph,repeaterTransforms,geometryDefaults,geometryPath,trimmedStroke,roundedPath,textAt,propertyResolver,sampleKeys,eased,pathPosition,textRuns,evaluate,apply,reparent,remapClipReferences,matrices:{identity,multiply,inverse,translate,scale,rotateX,rotateY,rotateZ,point,product}});
+  return Object.freeze({VERSION,MAX_LAYERS,MAX_DEPTH,MAX_KEYS,effectSpecs,numericDefaults,transformProperties,isLocked,validateGraph,validateExpression,LOOP_MODES,loopProperties,REPEATER_DEFAULTS,REPEATER_CHANNELS,MAX_REPEATED_COPIES,DASH_LIMITS,DASH_TRIM_LIMITS,MORPH_LIMITS,MORPH_EASINGS,validatePathMorph,samplePathMorph,repeaterTransforms,geometryDefaults,geometryPath,trimmedStroke,trimmedDashedStroke,roundedPath,textAt,propertyResolver,sampleKeys,eased,pathPosition,textRuns,evaluate,apply,reparent,remapClipReferences,matrices:{identity,multiply,inverse,translate,scale,rotateX,rotateY,rotateZ,point,product}});
 });

@@ -47,6 +47,16 @@
     assert(finite(filter.q)&&filter.q>=.1&&filter.q<=2,'Tone filter resonance Q must be 0.1–2.');
     return filter;
   }
+  function validateFilterLfo(lfo,filter){
+    assert(lfo&&typeof lfo==='object'&&!Array.isArray(lfo)&&Object.keys(lfo).length===5&&Object.keys(lfo).every(key=>['waveform','clock','rate','depthOctaves','phase'].includes(key)),'Use exactly waveform, clock, rate, depthOctaves and phase for filter LFO.');
+    assert(filter,'Add a native tone filter before its filter LFO.');validateToneFilter(filter);
+    assert(['sine','triangle'].includes(lfo.waveform)&&['hz','beats'].includes(lfo.clock),'Choose a sine or triangle filter LFO with Hz or beat clock.');
+    assert(finite(lfo.rate)&&(lfo.clock==='hz'?lfo.rate>=.05&&lfo.rate<=20:LFO_BEATS.includes(lfo.rate)),'Use 0.05–20 Hz or a supported quarter-note beat period for filter LFO.');
+    assert(finite(lfo.depthOctaves)&&lfo.depthOctaves>=0&&lfo.depthOctaves<=4,'Filter LFO depth must be 0–4 octaves.');
+    assert(filter.cutoffHz/2**lfo.depthOctaves>=20,'The complete filter LFO sweep must stay at or above 20 Hz. Reduce depth or increase the tone-filter cutoff.');
+    assert(finite(lfo.phase)&&lfo.phase>=0&&lfo.phase<360,'Filter LFO phase must be at least 0 and below 360 degrees.');
+    return lfo;
+  }
   // RBJ bilinear-transform low/high-pass biquad, per W3C Audio EQ Cookbook:
   // https://www.w3.org/TR/audio-eq-cookbook/ . These cutoff/Q bounds are
   // strictly below Nyquist at every supported synthesis rate. One continuous
@@ -113,6 +123,7 @@
     if(pattern.envelope!==undefined)validateEnvelope(pattern.envelope);
     if(pattern.amplitudeLfo!==undefined)validateAmplitudeLfo(pattern.amplitudeLfo);
     if(pattern.toneFilter!==undefined)validateToneFilter(pattern.toneFilter);
+    if(pattern.filterLfo!==undefined)validateFilterLfo(pattern.filterLfo,pattern.toneFilter);
     if(pattern.pitchVibrato!==undefined){validatePitchVibrato(pattern.pitchVibrato);assert(pitched(pattern),'Pitch vibrato requires bass, piano, pluck or pad. Remove it before choosing percussion.');}
     if(pattern.scaleLock!==undefined){const lock=pattern.scaleLock;assert(lock&&typeof lock==='object'&&!Array.isArray(lock)&&Object.keys(lock).every(k=>['enabled','key','scaleMode'].includes(k))&&typeof lock.enabled==='boolean'&&NOTES.includes(lock.key)&&Object.hasOwn(SCALES,lock.scaleMode),'Use a supported native scale-lock setting.');}
     assert(finite(pattern.duration)&&pattern.duration>=.05&&pattern.duration<=maxDuration,'Pattern duration exceeds the supported range.');
@@ -231,8 +242,13 @@
     }
     else if(edit.operation==='toneFilter'){
       assert(Object.keys(edit).length===2&&Object.keys(edit).every(key=>['operation','toneFilter'].includes(key)),'Use a supported native tone filter edit.');
-      if(edit.toneFilter===null){assert(p.toneFilter!==undefined,'This pattern already has no tone filter. No edit was applied.');delete p.toneFilter;}
+      if(edit.toneFilter===null){assert(p.toneFilter!==undefined,'This pattern already has no tone filter. No edit was applied.');assert(!p.filterLfo,'Remove the filter LFO before removing its tone filter.');delete p.toneFilter;}
       else{const filter=validateToneFilter(edit.toneFilter);assert(!p.toneFilter||['type','cutoffHz','q'].some(key=>p.toneFilter[key]!==filter[key]),'Tone filter already has these settings. No edit was applied.');p.toneFilter=clone(filter);}
+    }
+    else if(edit.operation==='filterLfo'){
+      assert(Object.keys(edit).length===2&&Object.keys(edit).every(key=>['operation','filterLfo'].includes(key)),'Use a supported native filter LFO edit.');
+      if(edit.filterLfo===null){assert(p.filterLfo!==undefined,'This pattern already has no filter LFO. No edit was applied.');delete p.filterLfo;}
+      else{const lfo=validateFilterLfo(edit.filterLfo,p.toneFilter);assert(!p.filterLfo||['waveform','clock','rate','depthOctaves','phase'].some(key=>p.filterLfo[key]!==lfo[key]),'Filter LFO already has these settings. No edit was applied.');p.filterLfo=clone(lfo);}
     }
     else if(edit.operation==='instrument'){assert(INSTRUMENTS.includes(edit.instrument),'Unknown native instrument.');p.instrument=edit.instrument;}
     else if(edit.operation==='chord'){
@@ -324,8 +340,23 @@
     }
     const bytes=new ArrayBuffer(44+length*2),view=new DataView(bytes),ascii=(at,s)=>{for(let n=0;n<s.length;n++)view.setUint8(at+n,s.charCodeAt(n));};
     ascii(0,'RIFF');view.setUint32(4,36+length*2,true);ascii(8,'WAVE');ascii(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);ascii(36,'data');view.setUint32(40,length*2,true);
-    const peaks=Array(480).fill(0),step=Math.max(1,Math.ceil(length/peaks.length)),filter=p.toneFilter?toneFilterKernel(p.toneFilter,sampleRate):null;let peak=0,sum=0,z1=0,z2=0;
-    for(let i=0;i<length;i++){let input=samples[i];if(filter){if(input===0&&Math.abs(z1)+Math.abs(z2)<1e-100){z1=0;z2=0;}else{const output=filter.b0*input+z1;z1=filter.b1*input-filter.a1*output+z2;z2=filter.b2*input-filter.a2*output;input=output;}}const tail=Math.min(1,(length-1-i)/(sampleRate*.025)),value=p.amplitudeLfo?Math.tanh(input)*amplitudeLfoGain(p.amplitudeLfo,i/sampleRate,p.bpm)*tail:Math.tanh(input)*tail;peak=Math.max(peak,Math.abs(value));sum+=value*value;peaks[Math.min(peaks.length-1,Math.floor(i/step))]=Math.max(peaks[Math.min(peaks.length-1,Math.floor(i/step))],Math.abs(value));view.setInt16(44+i*2,Math.round(value*32767),true);}
+    // Modulated filters use the trapezoidal state-variable topology, solving
+    // the implicit integrator loop per sample rather than interpolating direct-
+    // form coefficients. Primary derivation: Andrew Simper/Cytomic (2013/2016),
+    // https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf . Absent/depth0
+    // retains the existing RBJ path exactly. One constant-size continuous state
+    // spans the source; at most the existing600s*48000=28.8M output frames are
+    // processed, with no extra voices, source tail or duration-sized table.
+    const modulation=p.filterLfo?.depthOctaves>0?p.filterLfo:null,frequency=modulation?(modulation.clock==='beats'?p.bpm/(60*modulation.rate):modulation.rate):0,damping=modulation?1/p.toneFilter.q:0;
+    const peaks=Array(480).fill(0),step=Math.max(1,Math.ceil(length/peaks.length)),filter=p.toneFilter&&!modulation?toneFilterKernel(p.toneFilter,sampleRate):null;let peak=0,sum=0,z1=0,z2=0,ic1=0,ic2=0;
+    for(let i=0;i<length;i++){
+      let input=samples[i];
+      if(modulation){
+        if(input===0&&Math.abs(ic1)+Math.abs(ic2)<1e-100){ic1=0;ic2=0;}
+        else{const cycle=(i/sampleRate*frequency+modulation.phase/360)%1,amount=modulation.waveform==='triangle'?1-Math.abs(cycle*2-1):.5-.5*Math.cos(Math.PI*2*cycle),cutoff=p.toneFilter.cutoffHz*2**(-modulation.depthOctaves*amount),g=Math.tan(Math.PI*cutoff/sampleRate),a1=1/(1+g*(g+damping)),a2=g*a1,a3=g*a2,v3=input-ic2,v1=a1*ic1+a2*v3,v2=ic2+a2*ic1+a3*v3;ic1=2*v1-ic1;ic2=2*v2-ic2;input=p.toneFilter.type==='lowpass'?v2:input-damping*v1-v2;assert(Number.isFinite(input)&&Number.isFinite(ic1)&&Number.isFinite(ic2),'Native filter modulation produced a nonfinite state. No source was generated.');}
+      }else if(filter){if(input===0&&Math.abs(z1)+Math.abs(z2)<1e-100){z1=0;z2=0;}else{const output=filter.b0*input+z1;z1=filter.b1*input-filter.a1*output+z2;z2=filter.b2*input-filter.a2*output;input=output;}}
+      const tail=Math.min(1,(length-1-i)/(sampleRate*.025)),value=p.amplitudeLfo?Math.tanh(input)*amplitudeLfoGain(p.amplitudeLfo,i/sampleRate,p.bpm)*tail:Math.tanh(input)*tail;peak=Math.max(peak,Math.abs(value));sum+=value*value;peaks[Math.min(peaks.length-1,Math.floor(i/step))]=Math.max(peaks[Math.min(peaks.length-1,Math.floor(i/step))],Math.abs(value));view.setInt16(44+i*2,Math.round(value*32767),true);
+    }
     return {bytes,duration:length/sampleRate,sampleRate,channels:1,frames:length,peaks,peak,rms:Math.sqrt(sum/length)};
   }
   function vlq(number){const output=[number&127];while(number>>=7)output.unshift((number&127)|128);return output;}

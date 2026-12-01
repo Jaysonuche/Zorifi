@@ -53,13 +53,13 @@ test('dash offset keys require finite bounded monotone values and unsupported ex
  const p=fixture({strokeDash:[12,6]});keys(p,'strokeDashOffset',[ [0,-1000000],[2,1000000] ]);G.apply(p,action('animation.keyframe',{property:'strokeDashOffset',time:0,value:-1000000,easing:'bezier',bezier:[.25,0,.75,1]}));assert(Math.abs(geometry(p,1).strokeDashOffset)<1e-6);
 });
 
-test('dash/Trim Paths combinations refuse at authoring, imports, copied keys and group boundaries',()=>{
- for(const p of [{trimStart:1},{trimEnd:99},{trimOffset:1}])atomic(fixture({strokeDash:[12,6]}),action('shape.set',p),/Trim Paths/);
- for(const property of ['shapeTrimStart','shapeTrimEnd','shapeTrimOffset'])atomic(fixture({strokeDash:[12,6]}),action('animation.keyframe',{property,time:0,value:property==='shapeTrimEnd'?100:0}),/Trim Paths/);
- const trim=fixture({trimEnd:50});atomic(trim,action('shape.set',{strokeDash:[12,6]}),/Trim Paths/);const p=fixture({strokeDash:[12,6]});atomic(p,action('expression.set',{property:'shapeTrimEnd',expression:{type:'oscillate',amplitude:1}}),/Trim Paths/);
- G.apply(p,action('shape.group',{id:'g',geometry:{type:'ellipse',width:20,height:20,strokeDash:[3,3]}}));atomic(p,action('animation.keyframe',{property:'group:g:trimEnd',time:0,value:100}),/Trim Paths/);
- G.apply(p,action('layer.create',{id:'source',kind:'shape',duration:4},null));G.apply(p,action('animation.keyframe',{property:'shapeTrimEnd',time:0,value:100},'source'));atomic(p,action('animation.copy',{sourceId:'source',properties:['shapeTrimEnd']},'stroke'),/Trim Paths/);
- const corrupt=structuredClone(p);corrupt.clips[0].motion.geometry.trimOffset=90;assert.throws(()=>G.validateGraph(corrupt),/Trim Paths/);
+test('dash/Trim Paths combine without restarting phase while unsupported seams and imported bounds refuse',()=>{
+ const p=fixture({strokeDash:[12,6]});G.apply(p,action('shape.set',{trimStart:10,trimEnd:70}));const trim=G.trimmedDashedStroke(geometry(p));assert.equal(trim.parts.length,1);assert(Math.abs(trim.starts[0]-32)<1e-8);
+ for(const parameters of [{trimStart:75,trimEnd:25},{trimStart:0,trimEnd:80,trimOffset:180}])atomic(p,action('shape.set',parameters),/non-wrapped/);
+ atomic(p,action('animation.keyframe',{property:'shapeTrimStart',time:0,value:90}),/non-wrapped/);atomic(p,action('expression.set',{property:'shapeTrimEnd',expression:{type:'oscillate',amplitude:1}}),/bounded keys/);
+ G.apply(p,action('shape.group',{id:'g',geometry:{type:'path',closed:false,points:[{x:0,y:0},{x:20,y:0}],roundness:0,strokeDash:[3,3],trimStart:10,trimEnd:60}}));G.apply(p,action('animation.keyframe',{property:'group:g:trimEnd',time:0,value:80}));assert.equal(G.evaluate(p,1).layers[0].groups[0].geometry.trimEnd,80);
+ G.apply(p,action('layer.create',{id:'source',kind:'shape',duration:4,geometry:{roundness:0}},null));G.apply(p,action('animation.keyframe',{property:'shapeTrimEnd',time:0,value:100},'source'));G.apply(p,action('animation.copy',{sourceId:'source',properties:['shapeTrimEnd']},'stroke'));assert.equal(geometry(p).trimEnd,100);
+ const corrupt=structuredClone(p);corrupt.clips[0].motion.geometry.trimEnd=-1;assert.throws(()=>G.validateGraph(corrupt),/trimEnd/);
 });
 
 test('dashed work bounds include dimension key maxima, expressions and repeater counts before commit',()=>{
