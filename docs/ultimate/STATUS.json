@@ -3,7 +3,7 @@
   "date": "2026-12-01",
   "overall": "Partial",
   "productionVersion": "3.47.0",
-  "candidate": "Development phase263 native filter modulation and bounded combined dashed Trim Paths verified locally; protected release and PDF verification pending, public promotion remains gated",
+  "candidate": "Development phase263 native filter modulation and bounded combined dashed Trim Paths verified; protected Vercel runtime success, public unchanged; final PDF has separate build/render verification",
   "baselineTests": 589,
   "areas": [
     {

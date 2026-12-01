@@ -166,8 +166,8 @@ suite. Live providers/replay were disabled; authentication/transport used fixtur
 Integrity passed494 syntax files and341 browser-cache references. Build:173 web
 files plus assets,14737 approved strings from126 sources. Offline source/history/
 build credential-shape scan:0 blockers,0 review findings,0 read errors. This scan
-cannot determine whether an external credential was revoked. Protected hosting
-and the final rendered PDF receipt follow after actual observation.
+cannot determine whether an external credential was revoked. Protected runtime hosting is verified in the1December receipt below.
+The delivered PDF has a separate file-hash and full-page rendering receipt.
 
 REQUIREMENTS, REPORTING AND RELEASE BOUNDARIES
 The inventory retains all40 areas,1673 original requirement rows, original source
@@ -198,4 +198,19 @@ Back up device projects/media first: older engines cannot edit filterLfo or rend
 the new partial combined strokes. Rendered WAVs remain ordinary media, but older
 saves are not guaranteed to retain unknown metadata. Original media is not deleted.
 
-OBSERVED COMMIT / HOSTING / PDF RECEIPT - PENDING
+OBSERVED COMMIT / HOSTING RECEIPT - 1 DECEMBER 2026
+
+Runtime d10bf40a64506cc69d8831375c5291e30f0ba226 committed and pushed on the existing
+codex/vanessa-openai-production branch. GitHub Vercel status observed success:
+https://vercel.com/zorifi/zorifi/CjEixygfnx2TcUP1dAMTpE7KVp3Q
+Protected branch metadata returns302 (hosting sign-in required). Public metadata
+returns200 and remains3.47.0 Beta /aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb.
+No protection bypass or full signed-in hosted acceptance is inferred.
+All931 units and16 legacy browser suites passed on unchanged final runtime
+content; both new editor proofs,494 syntax/341 references,173-file build and
+zero-finding offline credential scan are retained. This follow-up commit records
+the observed result only; its deployment status is in the ignored release receipt.
+Draft PR1 stays unmerged. Owner README remains excluded. No public promotion,
+paid provider calls/services/charges or Firebase upgrade. Final PDF acceptance is
+recorded separately in artifacts/implementation-update-pdf-check.json after
+the final source checkpoint, release receipt and every page have been verified.
