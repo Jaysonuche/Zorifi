@@ -294,3 +294,15 @@ CjEixygfnx2TcUP1dAMTpE7KVp3Q. Protected metadata302; public200 and unchanged
 README excluded. Documentation deployment and final PDF file/render receipt
 are separately observed; no signed-in hosted/live-provider/device acceptance,
 public promotion, paid activation or Firebase upgrade is claimed.
+
+
+3 DECEMBER 2026 - PHASE264
+Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.
+Phase264: Editable path masks now support mask.morph vertex/Bezier-handle keys through manual key/visual-pen controls and reviewed motion.edit. Fixed point order/count and open/closed topology use existing monotone easing and containing composition clocks. Shared shape/group/mask limits:128keys/channel,2000points/key,65536project keyed vertices,coordinate16384,extent16384 and16Mi local pixels. Nested precompose/duplicate/retime/source-duration retime and explicit same-source background.copy retain/rebase keys; scalar animation.copy leaves mask paths alone. Fourteen mask units plus shared backend validation and actual pixels/9 exact alpha oracles/decoded MP4/Undo/reopen/13 stale-pen refusals/10 light-dark layouts pass. Evaluated paint masks omit redundant copied animation metadata while stored channels remain intact; full graph validation still runs. No automatic subject tracking, topology matching, arbitrary optical interpolation or full AE parity is claimed.
+958/958 full units pass after the final mask evaluation optimization. Final23
+browser scripts all exit0 on unchanged runtime hash2c0584ac2255ab7a2228c3799dca73dfbfb67942f0d58c82f631620ea5788937.
+499syntax/341refs,173webfiles/14794strings/126sources and zero-finding offline
+credential scan pass. Protected hosting receipt pending observation. Original
+owner README and dated PDF reports preserved. Only0354/0601/0614 advance to
+Partial; full master stillPartial. No paid services/charges/Firebase upgrade.
+See CONTINUATION-2026-12-03-PHASE264.txt for exact contracts and boundaries.

@@ -1,6 +1,6 @@
 // Studio redesign refresh: reinstalling this worker refreshes the current release assets.
 // Verified editor upgrade; local projects and provider configuration are preserved.
-const CACHE = 'zorifi-v263-filter-modulation-trimmed-dashes-preview';
+const CACHE = 'zorifi-v264-mask-morph-humanize-preview';
 const CORE = [
   './zorifi-sample-peak-normalize.js?v=260',
   './zorifi-sample-peak-normalize.css?v=259',
@@ -12,14 +12,14 @@ const CORE = [
   './zorifi-production-preflight.js?v=255',
   './zorifi-production-preflight-workspace.js?v=255',
   './zorifi-production-preflight.css?v=254',
-  './zorifi-native-music.js?v=263',
-  './zorifi-native-music-worker.js?v=263',
-  './zorifi-native-music-workspace.js?v=263',
-  './zorifi-native-music.css?v=263',
-  "./zorifi-motion-graph.js?v=263",
+  './zorifi-native-music.js?v=264',
+  './zorifi-native-music-worker.js?v=264',
+  './zorifi-native-music-workspace.js?v=264',
+  './zorifi-native-music.css?v=264',
+  "./zorifi-motion-graph.js?v=264",
   "./zorifi-motion-renderer.js?v=263",
   "./zorifi-motion-packs.js?v=250",
-  "./zorifi-motion-workspace.js?v=263",
+  "./zorifi-motion-workspace.js?v=264",
   "./zorifi-motion-workspace.css?v=260",
   "./zorifi-editor-audio-workflows.js?v=260",
   "./zorifi-editor-audio-workflows.css?v=258",
@@ -28,7 +28,7 @@ const CORE = [
   "./index.html",
   "./zorifi-vanessa-voice.js?v=249",
   "./zorifi-vanessa-voice.css?v=249",
-  "./zorifi-vanessa-professional-tools.js?v=259",
+  "./zorifi-vanessa-professional-tools.js?v=264",
   "./zorifi-vanessa-media-review.js?v=255",
   "./zorifi-vanessa-creative-learning.js?v=249",
   "./zorifi-vanessa-professional-engine.js?v=249",
@@ -134,7 +134,7 @@ const CORE = [
   "./zorifi-audio-engine.js?v=260",
   "./zorifi-music-studio.js?v=170&studio=6",
   "./zorifi-project-model.js?v=250",
-  "./zorifi-advanced-editing.js?v=260",
+  "./zorifi-advanced-editing.js?v=264",
   "./zorifi-color-scopes.js?v=1",
   "./zorifi-visual-tools.js?v=170",
   "./zorifi-motion-effects.js?v=249",

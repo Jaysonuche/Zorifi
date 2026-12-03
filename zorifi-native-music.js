@@ -214,6 +214,33 @@
     if(mode==='move')return {operation:'update',id:note.id,changes:{start,pitch:pitch===note.pitch?pitch:lockedPitch(p,pitch)}};
     return {operation:'update',id:note.id,changes:{duration:Math.max(.005,Math.min(p.duration-note.start,duration))}};
   }
+  // Humanization writes actual source notes through the existing edit path.
+  // Each articulation family shares one timing offset and relative velocity
+  // gain. Stable ID-derived fractions are independent of array/selection order.
+  // Source edges and full velocities truncate the feasible range; this is not
+  // an unbiased noise or perceptual-quality claim. Reapplying is a new edit.
+  function humanizeNotes(pattern,edit){
+    assert(Object.keys(edit).every(key=>['operation','timingMs','velocity','seed','noteIds'].includes(key)),'Use only timingMs, relative velocity, seed and optional noteIds for humanization.');
+    assert(finite(edit.timingMs)&&edit.timingMs>=0&&edit.timingMs<=30,'Humanize timing must be 0–30 milliseconds.');
+    assert(finite(edit.velocity)&&edit.velocity>=0&&edit.velocity<=.2,'Humanize relative velocity must be 0–0.2 (0–20 percent).');
+    assert(typeof edit.seed==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(edit.seed),'Use a humanize seed of 1–80 letters, numbers, underscores or hyphens.');
+    const allIds=new Set(pattern.notes.map(note=>note.id)),wanted=edit.noteIds===undefined?allIds:new Set(Array.isArray(edit.noteIds)?edit.noteIds:[]);
+    assert(edit.noteIds===undefined||Array.isArray(edit.noteIds)&&edit.noteIds.length>0&&edit.noteIds.length<=30000&&wanted.size===edit.noteIds.length&&edit.noteIds.every(value=>typeof value==='string'&&allIds.has(value)),'Choose existing unique source note IDs to humanize.');
+    assert(wanted.size>0,'Add or select source notes before humanizing.');
+    const families=new Map(pattern.notes.filter(note=>!note.drumStep).map(note=>[note.id,[note]]));
+    for(const note of pattern.notes)if(note.drumStep)families.get(note.drumStep.anchorId).push(note);
+    const groups=[...families.values()].filter(group=>group.some(note=>wanted.has(note.id)));
+    assert(groups.every(group=>group.every(note=>wanted.has(note.id))),'Select the complete drum articulation family, including its anchor and every flam or roll hit, before humanizing.');
+    const fraction=(anchor,channel)=>(hash(JSON.stringify([edit.seed,anchor,channel]))+.5)/4294967296;
+    let changed=false;
+    for(const group of groups){
+      const anchor=group[0].id,window=edit.timingMs/1000,low=Math.max(-window,-Math.min(...group.map(note=>note.start))),high=Math.min(window,pattern.duration-Math.max(...group.map(note=>note.start+note.duration)));
+      assert(!window||low<=high,'The selected humanize timing cannot fit this complete family inside its source duration.');
+      const delta=window?low+(high-low)*fraction(anchor,'timing'):0,maxVelocity=Math.max(...group.map(note=>note.velocity)),gainLow=1-edit.velocity,gainHigh=maxVelocity?Math.min(1+edit.velocity,1/maxVelocity):1+edit.velocity,gain=edit.velocity?gainLow+(gainHigh-gainLow)*fraction(anchor,'velocity'):1;
+      for(const note of group){const start=note.start+delta,velocity=note.velocity*gain;changed=changed||start!==note.start||velocity!==note.velocity;note.start=start;note.velocity=velocity;}
+    }
+    assert(changed,'Humanization would not change these notes. No edit was applied.');
+  }
   function editPattern(source,edit){
     const p=validatePattern(source);assert(edit&&typeof edit.operation==='string','Choose a native note operation.');
     if(edit.operation==='lock'){assert(typeof edit.value==='boolean','Lock must be true or false.');p.locked=edit.value;return p;}
@@ -287,6 +314,7 @@
     else if(edit.operation==='delete'){const note=p.notes.find(n=>n.id===edit.id);assert(note,'Choose an existing note.');detachDrumStep(p,note);p.notes=p.notes.filter(n=>n.id!==edit.id);}
     else if(edit.operation==='transpose'){assert(Number.isInteger(edit.semitones)&&Math.abs(edit.semitones)<=24,'Transpose within two octaves.');for(const note of p.notes)if(edit.semitones)note.pitch=lockedPitch(p,note.pitch+edit.semitones);}
     else if(edit.operation==='quantize'){assert([.125,.25,.5,1].includes(edit.beats),'Choose a 1/32, 1/16, 1/8 or quarter-note grid.');const step=60/p.bpm*edit.beats;for(const note of p.notes){delete note.drumStep;note.start=Math.min(p.duration-.005,Math.max(0,Math.round(note.start/step)*step));note.duration=Math.min(note.duration,p.duration-note.start);}}
+    else if(edit.operation==='humanize')humanizeNotes(p,edit);
     else if(edit.operation==='step'){
       assert(Object.keys(edit).every(key=>['operation','steps','bar','pitch','index','enabled','velocity','articulation','hits'].includes(key)),'Unsupported drum step property.');
       const grid=drumGrid(p,edit);assert(Number.isInteger(edit.index)&&edit.index>=0&&edit.index<grid.steps,'Choose an existing drum step.');
