@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "overall": "Partial",
   "productionVersion": "3.47.0",
-  "candidate": "Development phase264 editable mask animation and native humanization verified with958 units/23 browser scripts; protected release receipt pending, public promotion remains gated",
+  "candidate": "Development phase264 editable mask animation and native humanization verified with958 units/23 browser scripts; protected Vercel runtime success, public baseline unchanged and promotion remains gated",
   "baselineTests": 589,
   "areas": [
     {
