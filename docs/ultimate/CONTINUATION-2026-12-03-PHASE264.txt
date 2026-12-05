@@ -1,0 +1,161 @@
+ZORIFI ULTIMATE - PHASE 264
+3 December 2026 | Editable mask animation and native note humanization
+Master specification remains PARTIAL
+
+Continues codex/vanessa-openai-production from d9052dfec763c896681cdc6391b33cdfee0f3d31.
+Implementation/browser proofs completed1December; final full units, integrity,
+build and release verification continue3December. Existing native editor state,
+51 editing tools, device projects/media, Undo/Redo and persistence remain.
+No second editor store, project migration or paid provider is introduced.
+The owner's README edit and previous dated PDF reports remain unchanged.
+
+NATIVE HUMANIZE - PARTS 8,10,13,16 / REQUIREMENT0354
+Sources: zorifi-native-music.js, zorifi-native-music-workspace.js and CSS.
+The existing music.native.edit accepts:
+ {edit:{operation:'humanize',timingMs:10,velocity:0.08,seed:'take-1',noteIds?}}
+Timing is0-30 milliseconds; velocity is0-0.2 RELATIVE gain variation, not additive
+percentage points. A seed has1-80 ASCII letters, digits, underscores or hyphens.
+Optional noteIds must be nonempty, unique and existing. Omitted IDs mean all notes.
+Stable ID-derived fractions are independent of note ordering and unrelated notes.
+The same seed and original notes reproduce the same result. Reapplying changes
+the CURRENT notes again; Undo restores the previous take. There is no hidden
+baseline, random provider, new instrument, extra voice or source tail.
+
+Flam/roll anchor families receive one common timing offset and velocity gain,
+preserving their relative spacing, softness and editable articulation metadata.
+Selecting only part of a family refuses rather than secretly expanding selection.
+Timing samples the family intersection of requested jitter and feasible source
+start/end bounds. Gain samples1-v through min(1+v,1/maxFamilyVelocity). Silent
+velocities stay zero. Boundary truncation can bias variation near source edges
+or full velocity; no clipping/deleting of notes is hidden. Zero/no-op, invalid
+IDs/seed/parameters, locks and excessive simultaneous voices refuse atomically.
+Pitches, note lengths, literal order, pattern duration, instrument, scale lock,
+ADSR/LFO/vibrato/filter metadata, MIDI and timeline mixer/trim remain independent.
+
+Collapsed manual controls support all notes or the selected note. The actual
+outer Vanessa path supports explicit reviewed Humanize instructions, including:
+ 'Humanize all native notes by10ms and8% relative velocity with seed take-1'.
+Existing workers replace real source PCM, retain source-parent links and commit
+one Undo/save. Twelve retained manual callbacks refuse after closed/view/owner/
+project/cloud/session/target/pattern/source/history changes before worker creation.
+Seven pending-worker Stop/session/source/history cases refuse late commits.
+
+Twelve new units cover fixed independent numeric fixtures, deterministic order/
+selection, full flam/roll families,200 edge seeds, silent/no-op channels, metadata/
+MIDI, all seven voices at all three supported sample rates, strict parameters,
+the32-voice atomic refusal and30,000-note bounds. Actual-editor proof covers
+manual/outer Vanessa decline/withhold/confirm, source PCM/MIDI, one Undo/Redo,
+locks/crossfades, device save/reopen and10 dark/light layouts at320-1440px.
+
+Final23-suite receipt uses artifacts/native-humanize-browser.json. The older
+native-humanize-observations.json was a first successful export observation;
+the final browser receipt is authoritative where recorder measurements differ.
+Final dry worker source is3s/48kHz and PCM-exact; dry onset delay is at most72.7us.
+An independently measured unedited-project offline control has12.083333ms DSP
+latency; humanized offline/WAV residual after that constant is at most10.174us.
+WAV is3.1s including the retained incoming fixture. Decoded MP4 audio is2.559667s
+for a2.6s request; common onset shift18.08443ms, first onset error18.09218ms and
+maximum relative six-event residual10.379us. Fixed acceptance bounds are35ms
+absolute/common onset and18ms relative residual; no sample-exact recorder claim.
+The existing compressor/limiter chain is unchanged. W3C describes fixed look-ahead:
+https://www.w3.org/TR/webaudio/#DynamicsCompressorNode
+Two existing compressor stages are consistent with the observed~12ms baseline
+(inference); the test measures the actual baseline rather than relying on it.
+Zero live-provider calls/browser errors. Swing, source-region copying, recorded-
+audio humanization, MPE/expression lanes and full DAW parity remain unfinished.
+
+EDITABLE ANIMATED MASK PATHS - PART25 / REQUIREMENTS0601,0609,0614,0624
+Sources: zorifi-motion-graph.js, zorifi-motion-workspace.js,
+zorifi-advanced-editing.js and zorifi-vanessa-professional-tools.js.
+Existing motion.edit now allowlists mask.morph with strict native dataJson:
+ {time,points,closed,easing?,bezier?}; {time,remove:true}; or {remove:true}.
+The stored channel is motion.mask.pathMorph={version:1,keys:[...]} on an existing
+editable path mask. Key points/tangents retain matching point order/count and
+open/closed topology. Removing keys restores static geometry; removing a whole
+mask clears its animation. Compatible mask.set changes preserve the channel;
+incompatible type/topology changes refuse until animation is removed.
+
+Manual key forms and visual pen editing share the existing graph and reviewed
+Vanessa executor. Existing monotone easing/Bezier temporal handles are reused.
+Containing composition clocks, nested precompose, layer duplication, animation
+retime and source-duration retime include mask keys. Timeline-duration retime
+preserves their clocks. Explicit same-original-source background.copy clones
+the treatment and rebases key times; scalar animation.copy leaves mask paths alone.
+
+Main shape, named group and mask channels share128keys/channel,2000points/key,
+65536project keyed vertices, +/-16384 coordinates,16384 local extent and16Mi
+local-plane budgets. Intermediate control hulls/plane area are checked before
+commit. This is corresponding-vertex interpolation, not automatic tracking,
+topology matching, optical-flow generation or full AE/roto/plugin parity.
+Evaluated paint masks omit redundant copied path-key metadata while stored
+channels remain unchanged. A64,000-keyed-vertex fixture verifies2000 sampled
+points and no copied output channel; full graph validation still runs per frame.
+The change avoids redundant cloning, not all key-evaluation work.
+
+Fourteen new units and one shared backend test pass. The provider catalogue
+advertises the actual MORPH_LIMITS; backend and client validate the same graph.
+The new browser proof covers visual pen/manual keys, outer Vanessa review,
+decline/withhold/confirm, locks, stale review/history, Stop, one Undo/Redo,
+device save/reopen, nested clocks and camera/independent mask transforms.
+Thirteen retained closed/stale pen callbacks produce zero edits/saves.
+Nine independent alpha oracles match exactly, including inverted/50% masks.
+Ten dark/light layouts320-1440px fit, including the narrow1024px inspector.
+The strengthened layout test found a nested-form/text-input overflow; mask keys
+now occupy a sibling section and temporal handles use a wrapping textarea.
+Final decoded320x180 MP4 is2.537333s. Three independent frame observations show
+mask dimensions111x45,81x68 and52x89px as the outline evolves.
+Four authenticated transport fixtures; zero live-provider calls/browser errors.
+Authoritative receipt: artifacts/motion-mask-morph-browser.json. The older
+native-mask-morph-browser.json is an obsolete first draft and is not acceptance.
+
+FINAL REGRESSION AND RELEASE CHECKS
+Full958/958 units pass with0 failures/skips after the final mask optimization:
+931 previous +12 Humanize +14 mask +1 shared backend. Evidence:
+artifacts/continuation-264-tests.log.
+All23 browser scripts exit0 without errors/timeouts/source changes on the final
+22-file hash2c0584ac2255ab7a2228c3799dca73dfbfb67942f0d58c82f631620ea5788937.
+Includes both new proofs and21 legacy suites:51 tools, Stage2/Vanessa Chromium/
+WebKit, piano roll/drums/scale lock, filter/LFO/vibrato/ADSR, masks/path morph/
+animation copy/key loops/dash-trim/repeater, offline remaps, bridge scopes,
+crossfades and named-cache retention. The earlier attempt invalidated by the
+optimization is archived separately and is not counted as final acceptance.
+Live/replay disabled; auth/model transport fixtures do not certify live services.
+
+Integrity:499 syntax files/341 browser-cache references. Build:173 web files plus
+assets,14794 approved interface strings from126 sources. HTML/cache/native
+worker engine/workspace URLs move together to264; additional critical registry/
+source-retime cache URLs are checked. Source/history/build credential-shape audit:
+0 blockers,0 review findings,0 read errors. External key revocation is unverified.
+
+All40 master areas,1673 original rows/texts and five source hashes remain.
+Only0354/0601/0614 advance Unverified toPartial; no area is declared complete.
+The full remaining checklist stays in STATUS.json, requirements.json and
+REQUIREMENTS-STATUS.txt. Broader music/video/AI/finance/provider/device gaps remain.
+No paid provider call, new paid service, live price/charge or Firebase upgrade.
+Firebase stays Spark; GBP15 initial monthly AI ceiling remains.
+
+Rollback candidate: phase263 runtime d10bf40a64506cc69d8831375c5291e30f0ba226.
+Back up local projects/media before rollback. Humanized notes/WAVs remain ordinary
+source data; older graph validators cannot edit animated mask path metadata and
+older saves are not guaranteed to retain unknown fields. No source media is deleted.
+The1December312-page PDF remains its dated phase263 snapshot; this continuation
+records subsequent work rather than silently rewriting that historical artifact.
+
+OBSERVED PROTECTED RELEASE RECEIPT - 3 DECEMBER 2026
+Authorized destination is the protected development preview only. Public baseline
+last observed3.47.0 Beta /aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb at
+https://zorifi.vercel.app/ . No hosting-authentication bypass or full signed-in
+hosted acceptance is inferred. Runtime/docs hashes and actual Vercel status are
+recorded after commit/push. Draft PR1 remains unmerged; owner README excluded.
+
+Runtime 0a77cf8262be8cd21a50bcb4a31aa3860fa2107b committed and pushed to the existing
+development branch. GitHub Vercel status observed success:
+https://vercel.com/zorifi/zorifi/EM79VxKt84fZUAD3f5JxA15WWQZ4
+Protected branch release metadata returns302 (hosting sign-in required). Public
+metadata returns200 and remains3.47.0 Beta/aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb.
+No protection bypass/full signed-in hosted acceptance or production promotion.
+This follow-up documentation commit records observed results; its own deployment
+status and both commit hashes are separately saved in the ignored release receipt.
+All958units/23browser scripts,499syntax/341refs,173files/14794strings/126sources
+and zero-finding offline source/history/build audit remain verified. Owner README
+remains excluded and draft PR1 unmerged. No paid call/service/charge/Firebase upgrade.

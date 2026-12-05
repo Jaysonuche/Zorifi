@@ -1,0 +1,190 @@
+ZORIFI ULTIMATE - PHASE 265 VERIFIED IMPLEMENTATION
+5 December 2026 | Native Swing and durable on-device generation history
+Master specification remains PARTIAL. Local verification and protected runtime build verified; public baseline unchanged.
+
+Continues codex/vanessa-openai-production from b09bb2190dffdd7bd549aeec828dd537bf974206.
+Existing editor state, 51 tools, local projects/media, history and Undo/Redo remain.
+The owner README edit and earlier dated PDF reports are preserved. There is no
+new timeline store, cloud project migration, paid service or Firebase upgrade.
+
+NATIVE SWING - PARTS 8,10,13,16 / REQUIREMENTS0353 AND0369
+The existing music.native.edit accepts:
+ {edit:{operation:'swing',beats:0.5,percent:60,noteIds?}}
+beats is0.5(eighth) or0.25(sixteenth) in source quarter-note beats; target percent
+is50-75, with50 meaning straight. Pair origins use source time0 continuously,
+including3/4 and6/8. This is absolute offbeat placement, not a cumulative shift.
+Changing60 to75 or back to50 works without hidden baseline copies. Repeating
+the requested ratio refuses as a no-op. Pitches, lengths, velocities, literal
+note order, source duration, instrument/modulation, MIDI and mixer stay intact.
+
+Selected anchor families must form a regular pair-grid with a common existing
+offbeat ratio. A1-microsecond per-anchor interval tolerates native6-decimal clock
+rounding; it is not expressive quantization. Irregular/humanized or mixed-ratio
+notes refuse. Choose a regular subset or explicitly edit/quantize first; Swing
+never performs that other destructive operation silently. Complete flam/roll
+families share one shift; partial family selections refuse. Source-end and
+simultaneous-voice conflicts refuse atomically. No note clipping or new notes.
+
+Manual target controls and strict reviewed outer Vanessa commands share the
+existing worker/source-parent/one-Undo/save path. Thirteen new units cover native
+40/110/200BPM clocks, reset/no-op, families, boundaries, the32-voice/30,000-note
+budgets, metadata/MIDI and all seven voices at three sample rates. Actual editor
+proof covers PCM/MIDI/WAV/MP4, original modulation/mixer, saving/reopening, locks,
+Stop,12 retained callbacks,7 pending-worker scope refusals and10 light/dark
+320-1440px layouts. Authoritative receipt: artifacts/native-swing-browser.json.
+This is bounded native grid Swing, not arbitrary groove extraction, recorded-
+audio warping, independent expression lanes, live MIDI capture or full DAW parity.
+
+DURABLE GENERATION HISTORY - PART7 / REQUIREMENTS0224,0228
+GenerationAssetStore in zorifi-ai-platform.js stores account-scoped Blobs and
+whitelisted completed-job metadata in one IndexedDB transaction. It is a result
+library; imports still use the existing editor/project media store and state.
+The history JSON contains typed references, never inline bytes or Blob URLs.
+Captured cloud scope, local owner, persisted sign-in ID, session/epoch, token
+checks and abort signals protect asynchronous archival, reading, deletion and reuse.
+Existing language and HTTPS-link history retain their small safe results when
+optional media storage is unavailable. Live provider output is not falsely
+reported failed merely because history cannot save it. Duplicate starts/IDs
+cannot silently duplicate paid work; observer failures cannot lose completed output.
+
+Storage bounds:32MiB per result,64MiB per account,120 saved media records and
+16,384 JavaScript characters of metadata. The internal metadataBytes option is
+a character cap, not a claim of16KiB UTF-8 accounting. Blob quotas use actual
+bytes. Whitelisted fields are independently short-bounded. Base64 decoding yields
+in bounded chunks and observes Stop. The store does not fetch remote URLs.
+Canonical accepted MIME families are PNG/JPEG/WebP and WAV/MPEG/Ogg/MP4 audio;
+declared MIME and file magic must match. SVG, transient Blob URLs, nested inline
+payloads, inline video and corrupt/oversized records are excluded or unavailable.
+
+History refresh/reuse rehydrates a managed URL only after current-scope checks.
+Independent leases survive tab navigation and are revoked on replacement/session
+change. Strict actual decoding checks images up to16Mi pixels and audio up to600s;
+JPEG SOF detection searches the first1MiB. Invalid media cannot create a broken
+timeline clip. Actual PNG, WAV and locally encoded MP3 pass browser acceptance.
+JPEG/WebP/Ogg/M4A allowlisting/header checks do not certify every codec/device.
+
+Add captures placement/project/scope, serializes duplicate clicks, uses unique
+asset/clip IDs, stages a separate project Blob, validates decoding, then commits
+one Undo/save. Failures roll back state and clean owned staged media. Deleting
+history cannot remove a project copy. Missing/deleted results are not reopened
+after a late decode. Import checks cover seven stale project/session/history/
+source changes, storage failure, Undo/Redo and project reopening.
+
+Privacy erasure aborts current work, revokes leases and clears the new store
+before reporting success. An atomic durable epoch prevents stale store writes;
+conditional token deletion cannot remove a replacement record. Erasure failures
+are retryable and do not pretend success. Formal two-tab persisted-session proof
+finds no late result, Blob, lease, history key or private-prompt resurrection.
+Null/unreadable persisted-session jobs may remain live in memory but cannot save
+new media/history durably; a delayed-fence null-session proof leaves no records
+or repersisted prompt. This is not a claim that every other tab's transient memory
+or the existing general project autosave system is securely erased.
+
+New controls use existing themed buttons after actual320px dark-mode review
+caught unreadable white-on-white defaults. Ten dark/light layouts fit; measured
+button text contrast exceeds4.5. Existing AI-isolation fixture now establishes
+the same persisted account ID as real completeSession; every assertion remains.
+
+Eight pure history units and15 public lifecycle units pass. Actual store-browser
+proof has18 cases for quota, ownership, corruption, cancellation, replacement,
+two-connection transactions and erasure. Main UI proof covers actual generation
+fixtures, refresh/reuse/import, independent project copies, Undo/reopen, MP4
+pixels/audio, unavailable storage, session-read failure and privacy failure/success.
+No live provider calls are used. Authoritative receipts:
+ artifacts/ai-media-history-store-browser.json
+ artifacts/ai-media-history-browser.json
+ tests/generation-archive-lifecycle.test.cjs
+
+Limits remain: no archival download of remote links, no video/nested-media history,
+no cross-device/cloud sync, no recovery of previously discarded bytes or deleted
+media, no physical-device certification. IDB-primary history is not yet included
+in the legacy Privacy metadata-download button after a failed localStorage mirror.
+Full unified navigation/AutoCut tab, wider white-label polishing and broader AI
+Create orchestration remain unfinished. Project/media data stays on the device.
+
+SHORT WEBM EXPORT - ROOT CAUSE AND REPAIR
+The unchanged full browser smoke reproduced an empty one-second720p static
+image+text WebM export, even when it ran alone. Trace shows real delivered canvas
+frames but a start event after stop and zero data. The export path was untouched
+by the two features above; exact introducing change is not established.
+An isolated raw canvas/MediaRecorder matrix reproduced the same failure outside
+Zorifi. Cold VPx initialization could return zero bytes before a short recording
+stopped; merely restoring positive capture fps, removing the readiness observer,
+changing codecs or adding silent audio was not a verified fix. Commitc484db3 is
+a relevant capture-path boundary, not a proven introducing commit.
+
+app.js now prefers VP8 for WebM, warms a disposable video-track clone for2.2s,
+and accepts a candidate only after real nonempty video decodes at the requested
+dimensions. The original capture stays live. Only the warm-up clone is stopped;
+probe URLs/elements/recorder are cleaned on success, failure and cancellation.
+The actual recorder is pinned to the verified codec and cannot silently fall
+back to an unverified constructor. MP4 retains its separate verified encoder path.
+Preparation is discarded and does not pad or advance the user's selected range.
+The loop also stops before painting the end-exclusive outputTo timestamp, which
+otherwise requests a final black frame after all fixture layers end.
+
+Focused actual-editor proof passes with real native recording and ffmpeg packet
+inspection:0.5s image/text16frames/.492s,1s image/text30frames/.992s,1s audio
+control30frames/1.009s. All decode at1280x720 with expected green/purple pixels;
+the audio control contains real decoded samples. No format substitution or
+weakened timing assertion is used. Final frozen regression receipts below take
+precedence over these focused observations. WebM preparation adds at least2.2s
+per candidate and browser/device encoder support still varies. Isolated startup
+observations do not establish a universal browser latency or full device support.
+Cancellation during warm-up is checked between frames; a pending recorder-stop
+or decode can still wait for existing15s/12s timeouts. The probe verifies video
+dimensions, not every future frame or audio codec. Initial effect-overlay priming
+parity remains a separate edge case and is not claimed fixed by this repair.
+Do not count a download timeout or source-drifted run as a pass.
+
+FINAL LOCAL VERIFICATION AND REQUIREMENTS RECEIPT
+Full1002/1002 units pass,0failures/cancelled/skips. All29 browser scripts exit0
+without errors, timeouts or runtime source drift on26-file SHA256
+184d01ca737c3a4f78f57478d635e908271e75f78b436838b7ff0d7ec9c9103e.
+Integrity507syntax files/341references and build173files+assets/14916approved
+strings/126sources pass. Offline source/history/build credential-shape audit has
+0blockers/0review findings/0read errors; external revocation stays unverified.
+
+The final short WebM proof additionally decodes actual last-frame pixels in all
+three outputs and cancels a real preparation recorder: no final recorder or
+download, unchanged project/history, probe removed and owned tracks all ended.
+Eight real-helper lifecycle units cover clone ownership, pre/mid/decode Cancel,
+empty data/dimension failures, cleanup/fallback and pinned constructor refusal.
+These unit fakes prove lifecycle contracts, not native codec availability.
+Native browser proof remains separate. Final observed output rows:
+ video-only-half-second: 11120bytes, 16frames, 0.490s, midpoint/final pixels PASS.
+ video-only-one-second: 13453bytes, 30frames, 0.990s, midpoint/final pixels PASS.
+ audio-one-second: 36978bytes, 30frames, 1.016s, midpoint/final pixels PASS.
+
+Only ultimate-v5-0353/0369/0224/0228 advance Unverified toPartial. All40area
+statuses,1673 raw IDs/source/line/section/text records and five original source
+hashes match baselineb09bb219. Stale area7 blanket-history gaps now describe
+the bounded delivered workflow and remaining video/cloud/codec/recovery gaps.
+Authoritative full matrix: artifacts/continuation-265-regression-results.json.
+Observed runtime publication is recorded below; documentation deployment is
+observed separately.
+All40 areas and1673 original source rows/five hashes remain the audit basis.
+No blanket completion claim is made. Only independently verified bounded items
+will advance toPartial; broader research/provider/finance/device gaps remain.
+
+No paid AI call, live charge, new paid service or Firebase upgrade is enabled.
+Firebase stays Spark and the initial GBP15 monthly AI ceiling remains. External
+revocation of the previously exposed credential is still unverified. Public
+promotion remains gated. Authorized destination is the protected development
+preview; no hosting-authentication bypass or full signed-in hosted acceptance.
+Public baseline remains3.47.0 Beta/aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb.
+
+Rollback candidate: phase264 runtime0a77cf8262be8cd21a50bcb4a31aa3860fa2107b.
+Back up local projects/media first. Swing stores ordinary note values and project
+copies remain in the old project store. Older builds cannot reuse or erase the
+new saved-generation store and may render its descriptors as unavailable. Use
+the new History controls to manage those records before rollback if required;
+do not silently delete them. The1December312-page PDF stays its dated snapshot.
+
+OBSERVED PROTECTED RUNTIME RELEASE - 5 DECEMBER 2026
+Runtime b811513b068d7ffff47ca7625a83585e5bbc57fe committed/pushed; protected Vercel build status success: https://vercel.com/zorifi/zorifi/DKfV5TTv69BdKhWBRdcd7tJwciCe. Protected metadata302; public200 and unchanged3.47.0 Beta/aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb. No authentication bypass, full signed-in hosted acceptance, public promotion or paid activation.
+Draft PR1 remains open/unmerged: https://github.com/Jaysonuche/Zorifi/pull/1 .
+Local runtime remains the same26-file verified fingerprint after commit/push.
+The only owner workspace change excluded from the runtime commit is README.md.
+No new paid services, live charge or Firebase upgrade. Documentation-only
+commit and its hosting status are recorded in the final ignored release receipt.

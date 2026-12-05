@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict'),G=require('../zorifi-motion-graph.js');
+test('shared backend advertises native morph limits and stages only valid editable mask path animation',async()=>{
+ const Planner=await import('../netlify/functions/_shared/professional-planner.mjs');
+ const manifest={clips:[],mediaAssets:[],trackStates:{},frameWidth:320,frameHeight:180,duration:3,creatorSettings:{compositionDuration:3}},points=[{x:-50,y:-20},{x:50,y:-20},{x:50,y:20},{x:-50,y:20}];
+ G.apply(manifest,{command:'layer.create',parameters:{id:'subject',kind:'shape',duration:3,geometry:{type:'rectangle',width:280,height:160,roundness:0}}});G.apply(manifest,{command:'mask.set',target:'subject',parameters:{type:'path',points,closed:true}});
+ const before=structuredClone(manifest),catalog=Planner.professionalCatalog({catalog:{supportedCommands:['motion.edit']}}),context={manifest,evidence:{media:[]}};
+ assert.deepEqual(catalog.motion.pathMorph,G.MORPH_LIMITS);assert(catalog.motion.operations.includes('mask.morph'));
+ const action=(data,operation='mask.morph')=>({command:'motion.edit',target:'subject',parameters:{operation,dataJson:JSON.stringify(data)}}),proposal=actions=>({title:'Animate the mask vertices',reply:'Review the editable mask endpoints.',strategy:'Move corresponding mask vertices and handles while retaining the original layer.',actions,observations:[],warnings:[]});
+ const actions=[action({time:0,points,closed:true,easing:'linear'}),action({time:2,points:points.map(p=>({...p,x:p.x/2+35,y:p.y*2})),closed:true,easing:'linear'})];
+ const result=Planner.validateProfessionalResult(proposal(actions),context,catalog);assert.equal(result.actions.length,2);assert.deepEqual(manifest,before);const draft=structuredClone(manifest);for(const step of result.actions)G.apply(draft,{command:step.parameters.operation,target:step.target,parameters:JSON.parse(step.parameters.dataJson)});assert.equal(draft.clips[0].motion.mask.pathMorph.keys.length,2);assert.equal(G.evaluate(draft,1).layers[0].mask.points[0].x,-20);
+ for(const data of [{time:1,points:points.slice(1),closed:true},{time:1,points,closed:false},{time:1,points,closed:true,code:'execute()'},{time:1,points,closed:true,bezier:[0,-1,1,2]},{time:-1,points,closed:true}]){assert.throws(()=>Planner.validateProfessionalResult(proposal([action(data)]),context,catalog));assert.deepEqual(manifest,before);}
+ const locked=structuredClone(manifest);locked.trackStates[0]={locked:true};const lockedBefore=structuredClone(locked);assert.throws(()=>Planner.validateProfessionalResult(proposal(actions),{...context,manifest:locked},catalog),/lock|unlock/i);assert.deepEqual(locked,lockedBefore);
+});
