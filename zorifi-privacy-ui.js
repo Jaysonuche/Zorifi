@@ -19,6 +19,7 @@
       try{
         if(typeof stopProjectPlayback==='function')stopProjectPlayback('privacy-erasure');
         if(typeof autosaveTimer!=='undefined')clearTimeout(autosaveTimer);
+        if(window.ZorifiAiMediaHistory?.eraseAll)await window.ZorifiAiMediaHistory.eraseAll();
         if(typeof firebaseGateway!=='undefined')firebaseGateway.signOut();
         if(typeof openMediaDatabase==='function'){
           const db=await openMediaDatabase();

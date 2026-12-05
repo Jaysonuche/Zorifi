@@ -10,7 +10,7 @@ const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}`,{waitUntil:'domcontentloaded'});await page.locator('.zorifi-opening').waitFor({state:'detached'});
     await page.evaluate(()=>{
-      window.testAccount=id=>{currentUser={id,cloudUid:id,name:'Test creator',email:id+'@example.invalid',language:'en-GB'};syncPhase10Stores();termsAcceptance.accept();betaProgramState.acknowledge();state.view='ai-video';render();};
+      window.testAccount=id=>{currentUser={id,cloudUid:id,name:'Test creator',email:id+'@example.invalid',language:'en-GB'};localStorage.setItem(SESSION_KEY,id);syncPhase10Stores();termsAcceptance.accept();betaProgramState.acknowledge();state.view='ai-video';render();};
       localStorage.setItem(AI_HISTORY_KEY,JSON.stringify([{id:'unknown-owner',type:'language',stage:'completed',prompt:'Legacy private data'}]));
       testAccount('alice');
     });

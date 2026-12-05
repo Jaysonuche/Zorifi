@@ -1,6 +1,6 @@
 {
   "schema": "zorifi.ultimate.requirements/1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "releaseBaseline": "3.47.0",
   "baselineCommit": "aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb",
   "baselineTests": 589,
@@ -2791,7 +2791,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2804,7 +2804,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2817,7 +2817,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2830,7 +2830,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2843,7 +2843,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2856,7 +2856,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2869,7 +2869,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2882,7 +2882,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2895,7 +2895,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2908,7 +2908,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2921,7 +2921,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2934,7 +2934,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2944,10 +2944,20 @@
       "line": 422,
       "section": "AI Create sections",
       "text": "- Creation History.",
-      "status": "Unverified",
-      "code": [],
-      "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "status": "Partial",
+      "code": [
+        "zorifi-ai-platform.js",
+        "app.js",
+        "zorifi-privacy-ui.js"
+      ],
+      "tests": [
+        "tests/ai-media-history.test.cjs",
+        "tests/generation-archive-lifecycle.test.cjs",
+        "tests/ai-media-history-store-browser.cjs",
+        "tests/ai-media-history-browser.cjs",
+        "tests/ai-create-isolation-browser.cjs"
+      ],
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished. Phase265: Inline PNG/JPEG/WebP and supported audio generation results can be kept as account-scoped Blob plus whitelisted job metadata in one on-device IndexedDB transaction. Limits32MiB/result,64MiB/account,120 media records and16384 metadata characters; Blob quotas use actual bytes and chunked decoding observes Stop. Durable archival/mirroring requires a captured nonempty persisted account ID matching the local user plus cloud/session/epoch guards; unavailable/null-session output can remain live without falsely claiming durable storage. Typed references, token-conditional deletion, a durable erasure epoch, exact project-copy ownership and independent managed URLs protect reuse/import/erase. Real PNG/WAV and locally encoded MP3 refresh/reuse/import/Undo/reopen/MP4, quota/CAS/corruption, session/storage failures and two-tab metadata/Blob erasure have focused evidence. Images are bounded to16Mi decoded pixels (JPEG header within1MiB), audio to600s. Other allowlisted codecs/devices remain uncertified. No remote archival downloads, inline video/nested media, cloud sync or recovery of discarded/deleted bytes. IDB-only history is not yet in the legacy Privacy metadata-download UI.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2960,7 +2970,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2973,7 +2983,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2986,7 +2996,7 @@
       "status": "Unverified",
       "code": [],
       "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -2996,10 +3006,20 @@
       "line": 430,
       "section": "AI Create sections",
       "text": "Users should be able to send generated assets directly into their current projects.",
-      "status": "Unverified",
-      "code": [],
-      "tests": [],
-      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable reusable inline generated media after refresh is incomplete. Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished.",
+      "status": "Partial",
+      "code": [
+        "zorifi-ai-platform.js",
+        "app.js",
+        "zorifi-privacy-ui.js"
+      ],
+      "tests": [
+        "tests/ai-media-history.test.cjs",
+        "tests/generation-archive-lifecycle.test.cjs",
+        "tests/ai-media-history-store-browser.cjs",
+        "tests/ai-media-history-browser.cjs",
+        "tests/ai-create-isolation-browser.cjs"
+      ],
+      "remaining": "Individual acceptance not yet certified. Area gaps: Central tabs now preserve drafts and isolate accounts, with stale replies suppressed. Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable. Complete unified navigation and the AutoCut tab remain unfinished. Phase265: Inline PNG/JPEG/WebP and supported audio generation results can be kept as account-scoped Blob plus whitelisted job metadata in one on-device IndexedDB transaction. Limits32MiB/result,64MiB/account,120 media records and16384 metadata characters; Blob quotas use actual bytes and chunked decoding observes Stop. Durable archival/mirroring requires a captured nonempty persisted account ID matching the local user plus cloud/session/epoch guards; unavailable/null-session output can remain live without falsely claiming durable storage. Typed references, token-conditional deletion, a durable erasure epoch, exact project-copy ownership and independent managed URLs protect reuse/import/erase. Real PNG/WAV and locally encoded MP3 refresh/reuse/import/Undo/reopen/MP4, quota/CAS/corruption, session/storage failures and two-tab metadata/Blob erasure have focused evidence. Images are bounded to16Mi decoded pixels (JPEG header within1MiB), audio to600s. Other allowlisted codecs/devices remain uncertified. No remote archival downloads, inline video/nested media, cloud sync or recovery of discarded/deleted bytes. IDB-only history is not yet in the legacy Privacy metadata-download UI.",
       "auditGroup": "ultimate-part-7",
       "areaStatus": "Partial"
     },
@@ -4637,10 +4657,16 @@
       "line": 634,
       "section": "PART 13 — ADVANCED MIDI AND PIANO ROLL",
       "text": "- Swing.",
-      "status": "Unverified",
-      "code": [],
-      "tests": [],
-      "remaining": "Individual acceptance is not fully certified. Area evidence and gaps: Native source notes now support interactive snapped mouse/touch draw, move, resize/delete, keyboard and exact table editing, with meter-aware1/2/4-bar windows/24-pitch banks/512 visible notes. Reviewed Vanessa note commands share music.native.edit; real PCM, one Undo/gesture, live dialog Undo/Redo refresh, locks and saved reopen are tested. MIDI import/export and16/32/64-step sequencing/flam/roll remain preserved. Nine fixed chord qualities/inversions, one-shot correction and persistent native scale locking now share manual/reviewed Vanessa music.native.edit, real PCM/MIDI, locks, history and saved reopen. A lock preserves old notes; new/pitch-edited notes/chords/transpose map to its explicit key/scale, and keyboard steps stay in scale. Drum sounds pause mapping; pitched sounds resume it. MIDI carries actual notes, not editor-lock metadata. Chord recognition/progression generation, live MIDI/controllers, expression lanes/MPE/microtuning, probability/pattern chains and full DAW parity remain. Retrospective MIDI capture remains unimplemented and must be opt-in.",
+      "status": "Partial",
+      "code": [
+        "zorifi-native-music.js",
+        "zorifi-native-music-workspace.js"
+      ],
+      "tests": [
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
+      ],
+      "remaining": "Individual acceptance is not fully certified. Area evidence and gaps: Native source notes now support interactive snapped mouse/touch draw, move, resize/delete, keyboard and exact table editing, with meter-aware1/2/4-bar windows/24-pitch banks/512 visible notes. Reviewed Vanessa note commands share music.native.edit; real PCM, one Undo/gesture, live dialog Undo/Redo refresh, locks and saved reopen are tested. MIDI import/export and16/32/64-step sequencing/flam/roll remain preserved. Nine fixed chord qualities/inversions, one-shot correction and persistent native scale locking now share manual/reviewed Vanessa music.native.edit, real PCM/MIDI, locks, history and saved reopen. A lock preserves old notes; new/pitch-edited notes/chords/transpose map to its explicit key/scale, and keyboard steps stay in scale. Drum sounds pause mapping; pitched sounds resume it. MIDI carries actual notes, not editor-lock metadata. Chord recognition/progression generation, live MIDI/controllers, expression lanes/MPE/microtuning, probability/pattern chains and full DAW parity remain. Retrospective MIDI capture remains unimplemented and must be opt-in. Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity.",
       "auditGroup": "ultimate-part-13",
       "areaStatus": "Partial"
     },
@@ -4890,10 +4916,16 @@
       "line": 655,
       "section": "Drum sequencer",
       "text": "- Swing.",
-      "status": "Unverified",
-      "code": [],
-      "tests": [],
-      "remaining": "Individual acceptance is not fully certified. Area evidence and gaps: Native source notes now support interactive snapped mouse/touch draw, move, resize/delete, keyboard and exact table editing, with meter-aware1/2/4-bar windows/24-pitch banks/512 visible notes. Reviewed Vanessa note commands share music.native.edit; real PCM, one Undo/gesture, live dialog Undo/Redo refresh, locks and saved reopen are tested. MIDI import/export and16/32/64-step sequencing/flam/roll remain preserved. Nine fixed chord qualities/inversions, one-shot correction and persistent native scale locking now share manual/reviewed Vanessa music.native.edit, real PCM/MIDI, locks, history and saved reopen. A lock preserves old notes; new/pitch-edited notes/chords/transpose map to its explicit key/scale, and keyboard steps stay in scale. Drum sounds pause mapping; pitched sounds resume it. MIDI carries actual notes, not editor-lock metadata. Chord recognition/progression generation, live MIDI/controllers, expression lanes/MPE/microtuning, probability/pattern chains and full DAW parity remain. Retrospective MIDI capture remains unimplemented and must be opt-in.",
+      "status": "Partial",
+      "code": [
+        "zorifi-native-music.js",
+        "zorifi-native-music-workspace.js"
+      ],
+      "tests": [
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
+      ],
+      "remaining": "Individual acceptance is not fully certified. Area evidence and gaps: Native source notes now support interactive snapped mouse/touch draw, move, resize/delete, keyboard and exact table editing, with meter-aware1/2/4-bar windows/24-pitch banks/512 visible notes. Reviewed Vanessa note commands share music.native.edit; real PCM, one Undo/gesture, live dialog Undo/Redo refresh, locks and saved reopen are tested. MIDI import/export and16/32/64-step sequencing/flam/roll remain preserved. Nine fixed chord qualities/inversions, one-shot correction and persistent native scale locking now share manual/reviewed Vanessa music.native.edit, real PCM/MIDI, locks, history and saved reopen. A lock preserves old notes; new/pitch-edited notes/chords/transpose map to its explicit key/scale, and keyboard steps stay in scale. Drum sounds pause mapping; pitched sounds resume it. MIDI carries actual notes, not editor-lock metadata. Chord recognition/progression generation, live MIDI/controllers, expression lanes/MPE/microtuning, probability/pattern chains and full DAW parity remain. Retrospective MIDI capture remains unimplemented and must be opt-in. Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity.",
       "auditGroup": "ultimate-part-13",
       "areaStatus": "Partial"
     },

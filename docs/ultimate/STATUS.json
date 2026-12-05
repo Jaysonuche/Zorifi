@@ -1,9 +1,9 @@
 {
   "schema": "zorifi.ultimate.audit/1",
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "overall": "Partial",
   "productionVersion": "3.47.0",
-  "candidate": "Development phase264 editable mask animation and native humanization verified with958 units/23 browser scripts; protected Vercel runtime success, public baseline unchanged and promotion remains gated",
+  "candidate": "Development phase265 Native Swing and durable on-device generation history; verified 1002 units/29 browser scripts. Protected runtime commit/push and Vercel observation pending; no public promotion, hosting-authentication bypass or full signed-in hosted/provider/device acceptance. Public baseline remains3.47.0 Beta/aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb.",
   "baselineTests": 589,
   "areas": [
     {
@@ -51,7 +51,9 @@
         "tests/native-filter-lfo.test.cjs",
         "tests/native-filter-lfo-browser.cjs",
         "tests/native-humanize.test.cjs",
-        "tests/native-humanize-browser.cjs"
+        "tests/native-humanize-browser.cjs",
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
       ],
       "remaining": [
         "Live replacement-key OpenAI test and three-mode production routing blocked.",
@@ -63,7 +65,8 @@
         "Shared Vanessa scope/fingerprint now detects same-length immutable native Undo/Redo string swaps and array replacements, source-library order/identity changes, and asset id/type/duration/size/url/file/mimeType/builtin/sfxId/audioTrackId changes. Compact ephemeral WeakMap observation tokens append at fingerprint slot6 while slots0–5 remain compatible; old history and Blob/data-URL contents are not reserialized into those tokens. Editing/professional requests recheck scope before/after authentication and after the reply; all throwing capture work is inside try/finally so malformed history or identity cannot latch requestActive. Eleven units and an actual15-turn authenticated-fixture browser proof pass, including stale source/history/Stop/session refusals, zero-request authorization swaps, busy recovery, real split/Undo/Redo/device-media reopen and opt-in microphone. These are local consistency guards, not a new authorization provider or content-hash/remote-file attestation.",
         "Motion Scenes now resolves the actual state.selected layer before its remembered focus fallback, so a later timeline selection edits the intended layer instead of a previously focused recording. Existing nested focus remains supported. Actual timeline clip-selection and nested-focus proof passes. Professional command detection now recognizes source-time/time-remap/keyframe(s)/retime vocabulary and routes the exact reviewed source-time instruction to the real native tool plan rather than a non-editing fallback.",
         "Phase263: Optional filterLfo {waveform,clock,rate,depthOctaves,phase} adds source-clock sine/triangle cutoff movement through existing music.native.edit, manual controls and reviewed outer Vanessa. It requires a static toneFilter; free0.05-20Hz or existing beat periods, depth0-4 octaves and phase0<=degrees<360 must keep the whole downward sweep>=20Hz without clamping. Positive depth uses a continuous per-sample trapezoidal state-variable filter before existing saturation/LFO/end fade; no extra voices/table/tail. Absent/zero/reset preserves exact static RBJ PCM. Eleven new units, independent nodal PCM/Cayley stability and actual worker/WAV/MP4/Undo/reopen/locks/Stop/stale/10-layout proofs pass with no provider calls. Dense600s48kHz pad benchmark16.146s/RSS217333760 bytes is one host observation, not device certification. Filter envelopes/general modulation routing/SoundPrint/timbre transfer remain incomplete.",
-        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality."
+        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.",
+        "Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity."
       ]
     },
     {
@@ -142,16 +145,22 @@
       "code": [
         "app.js",
         "zorifi-ai-platform.js",
-        "styles.css"
+        "styles.css",
+        "zorifi-privacy-ui.js"
       ],
       "tests": [
         "tests/ai-create-isolation-browser.cjs",
-        "tests/ai-generation-scope.test.cjs"
+        "tests/ai-generation-scope.test.cjs",
+        "tests/ai-media-history.test.cjs",
+        "tests/generation-archive-lifecycle.test.cjs",
+        "tests/ai-media-history-store-browser.cjs",
+        "tests/ai-media-history-browser.cjs"
       ],
       "remaining": [
         "Central tabs now preserve drafts and isolate accounts, with stale replies suppressed.",
-        "Durable reusable inline generated media after refresh is incomplete.",
-        "Complete unified navigation, AutoCut tab and shared generation-history reuse are unfinished."
+        "Durable account-scoped inline image/audio history and reuse after refresh now have bounded on-device implementation and focused PNG/WAV/MP3 evidence. Cloud sync, inline video, unsupported codecs and recovery of discarded/deleted bytes remain unavailable.",
+        "Complete unified navigation and the AutoCut tab remain unfinished.",
+        "Phase265: Inline PNG/JPEG/WebP and supported audio generation results can be kept as account-scoped Blob plus whitelisted job metadata in one on-device IndexedDB transaction. Limits32MiB/result,64MiB/account,120 media records and16384 metadata characters; Blob quotas use actual bytes and chunked decoding observes Stop. Durable archival/mirroring requires a captured nonempty persisted account ID matching the local user plus cloud/session/epoch guards; unavailable/null-session output can remain live without falsely claiming durable storage. Typed references, token-conditional deletion, a durable erasure epoch, exact project-copy ownership and independent managed URLs protect reuse/import/erase. Real PNG/WAV and locally encoded MP3 refresh/reuse/import/Undo/reopen/MP4, quota/CAS/corruption, session/storage failures and two-tab metadata/Blob erasure have focused evidence. Images are bounded to16Mi decoded pixels (JPEG header within1MiB), audio to600s. Other allowlisted codecs/devices remain uncertified. No remote archival downloads, inline video/nested media, cloud sync or recovery of discarded/deleted bytes. IDB-only history is not yet in the legacy Privacy metadata-download UI."
       ]
     },
     {
@@ -188,7 +197,9 @@
         "tests/native-filter-lfo.test.cjs",
         "tests/native-filter-lfo-browser.cjs",
         "tests/native-humanize.test.cjs",
-        "tests/native-humanize-browser.cjs"
+        "tests/native-humanize-browser.cjs",
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
       ],
       "remaining": [
         "Real original instrument arrangements and note editing added; not the full DAW.",
@@ -203,7 +214,8 @@
         "Explicit speed-linked video-export pitch checks each active non-frozen combined rate against0.0625–16, the supported HTML-media speed range. Unsupported requested rates refuse rather than being silently clamped to a different pitch policy. Legacy preserve-pitch default and unchanged frozen/silent handling remain; WAV source-rate behavior is separate.",
         "Phase262: Native static low/high-pass toneFilter {type,cutoffHz,q} uses the real music.native.edit/source-worker/history path. All seven original voices support20–7000Hz and Q0.1–2 at22050/44100/48000Hz. A continuous RBJ biquad filters the mixed source before existing tanh saturation, amplitude LFO and source-end fade; notes, ADSR, vibrato, MIDI, timing and source duration stay intact. Reset removes the field with exact original PCM. Nine units and actual manual/outer reviewed Vanessa, independent PCM, real WAV/MP4 audio, one Undo/Redo/reopen, locks/crossfade/Stop/stale guards and320–1440px light/dark controls pass. Filter ringing remains inside original source duration. This is static tone shaping, not filter envelopes/modulation, bandpass/notch/shelf, a general modulation matrix, realistic singing or full Instrument Lab.",
         "Phase263: Optional filterLfo {waveform,clock,rate,depthOctaves,phase} adds source-clock sine/triangle cutoff movement through existing music.native.edit, manual controls and reviewed outer Vanessa. It requires a static toneFilter; free0.05-20Hz or existing beat periods, depth0-4 octaves and phase0<=degrees<360 must keep the whole downward sweep>=20Hz without clamping. Positive depth uses a continuous per-sample trapezoidal state-variable filter before existing saturation/LFO/end fade; no extra voices/table/tail. Absent/zero/reset preserves exact static RBJ PCM. Eleven new units, independent nodal PCM/Cayley stability and actual worker/WAV/MP4/Undo/reopen/locks/Stop/stale/10-layout proofs pass with no provider calls. Dense600s48kHz pad benchmark16.146s/RSS217333760 bytes is one host observation, not device certification. Filter envelopes/general modulation routing/SoundPrint/timbre transfer remain incomplete.",
-        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality."
+        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.",
+        "Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity."
       ]
     },
     {
@@ -251,7 +263,9 @@
         "tests/native-filter-lfo.test.cjs",
         "tests/native-filter-lfo-browser.cjs",
         "tests/native-humanize.test.cjs",
-        "tests/native-humanize-browser.cjs"
+        "tests/native-humanize-browser.cjs",
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
       ],
       "remaining": [
         "Native note/instrument edits render only that clip and preserve timing/mixer/effects. Composition locks work.",
@@ -263,7 +277,8 @@
         "Shared Vanessa scope/fingerprint now detects same-length immutable native Undo/Redo string swaps and array replacements, source-library order/identity changes, and asset id/type/duration/size/url/file/mimeType/builtin/sfxId/audioTrackId changes. Compact ephemeral WeakMap observation tokens append at fingerprint slot6 while slots0–5 remain compatible; old history and Blob/data-URL contents are not reserialized into those tokens. Editing/professional requests recheck scope before/after authentication and after the reply; all throwing capture work is inside try/finally so malformed history or identity cannot latch requestActive. Eleven units and an actual15-turn authenticated-fixture browser proof pass, including stale source/history/Stop/session refusals, zero-request authorization swaps, busy recovery, real split/Undo/Redo/device-media reopen and opt-in microphone. These are local consistency guards, not a new authorization provider or content-hash/remote-file attestation.",
         "Phase262: Native static low/high-pass toneFilter {type,cutoffHz,q} uses the real music.native.edit/source-worker/history path. All seven original voices support20–7000Hz and Q0.1–2 at22050/44100/48000Hz. A continuous RBJ biquad filters the mixed source before existing tanh saturation, amplitude LFO and source-end fade; notes, ADSR, vibrato, MIDI, timing and source duration stay intact. Reset removes the field with exact original PCM. Nine units and actual manual/outer reviewed Vanessa, independent PCM, real WAV/MP4 audio, one Undo/Redo/reopen, locks/crossfade/Stop/stale guards and320–1440px light/dark controls pass. Filter ringing remains inside original source duration. This is static tone shaping, not filter envelopes/modulation, bandpass/notch/shelf, a general modulation matrix, realistic singing or full Instrument Lab.",
         "Phase263: Optional filterLfo {waveform,clock,rate,depthOctaves,phase} adds source-clock sine/triangle cutoff movement through existing music.native.edit, manual controls and reviewed outer Vanessa. It requires a static toneFilter; free0.05-20Hz or existing beat periods, depth0-4 octaves and phase0<=degrees<360 must keep the whole downward sweep>=20Hz without clamping. Positive depth uses a continuous per-sample trapezoidal state-variable filter before existing saturation/LFO/end fade; no extra voices/table/tail. Absent/zero/reset preserves exact static RBJ PCM. Eleven new units, independent nodal PCM/Cayley stability and actual worker/WAV/MP4/Undo/reopen/locks/Stop/stale/10-layout proofs pass with no provider calls. Dense600s48kHz pad benchmark16.146s/RSS217333760 bytes is one host observation, not device certification. Filter envelopes/general modulation routing/SoundPrint/timbre transfer remain incomplete.",
-        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality."
+        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.",
+        "Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity."
       ]
     },
     {
@@ -335,13 +350,16 @@
         "tests/native-scale-lock.test.cjs",
         "tests/native-scale-lock-browser.cjs",
         "tests/native-humanize.test.cjs",
-        "tests/native-humanize-browser.cjs"
+        "tests/native-humanize-browser.cjs",
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
       ],
       "remaining": [
         "Native source notes now support interactive snapped mouse/touch draw, move, resize/delete, keyboard and exact table editing, with meter-aware1/2/4-bar windows/24-pitch banks/512 visible notes. Reviewed Vanessa note commands share music.native.edit; real PCM, one Undo/gesture, live dialog Undo/Redo refresh, locks and saved reopen are tested. MIDI import/export and16/32/64-step sequencing/flam/roll remain preserved.",
         "Nine fixed chord qualities/inversions, one-shot correction and persistent native scale locking now share manual/reviewed Vanessa music.native.edit, real PCM/MIDI, locks, history and saved reopen. A lock preserves old notes; new/pitch-edited notes/chords/transpose map to its explicit key/scale, and keyboard steps stay in scale. Drum sounds pause mapping; pitched sounds resume it. MIDI carries actual notes, not editor-lock metadata. Chord recognition/progression generation, live MIDI/controllers, expression lanes/MPE/microtuning, probability/pattern chains and full DAW parity remain.",
         "Retrospective MIDI capture remains unimplemented and must be opt-in.",
-        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality."
+        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.",
+        "Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity."
       ]
     },
     {
@@ -422,7 +440,9 @@
         "tests/native-filter-lfo.test.cjs",
         "tests/native-filter-lfo-browser.cjs",
         "tests/native-humanize.test.cjs",
-        "tests/native-humanize-browser.cjs"
+        "tests/native-humanize-browser.cjs",
+        "tests/native-swing.test.cjs",
+        "tests/native-swing-browser.cjs"
       ],
       "remaining": [
         "Reviewed Vanessa native composition/transposition/quantization/locks use actual manual APIs and save.",
@@ -434,7 +454,8 @@
         "Shared Vanessa scope/fingerprint now detects same-length immutable native Undo/Redo string swaps and array replacements, source-library order/identity changes, and asset id/type/duration/size/url/file/mimeType/builtin/sfxId/audioTrackId changes. Compact ephemeral WeakMap observation tokens append at fingerprint slot6 while slots0–5 remain compatible; old history and Blob/data-URL contents are not reserialized into those tokens. Editing/professional requests recheck scope before/after authentication and after the reply; all throwing capture work is inside try/finally so malformed history or identity cannot latch requestActive. Eleven units and an actual15-turn authenticated-fixture browser proof pass, including stale source/history/Stop/session refusals, zero-request authorization swaps, busy recovery, real split/Undo/Redo/device-media reopen and opt-in microphone. These are local consistency guards, not a new authorization provider or content-hash/remote-file attestation.",
         "Phase262: Native static low/high-pass toneFilter {type,cutoffHz,q} uses the real music.native.edit/source-worker/history path. All seven original voices support20–7000Hz and Q0.1–2 at22050/44100/48000Hz. A continuous RBJ biquad filters the mixed source before existing tanh saturation, amplitude LFO and source-end fade; notes, ADSR, vibrato, MIDI, timing and source duration stay intact. Reset removes the field with exact original PCM. Nine units and actual manual/outer reviewed Vanessa, independent PCM, real WAV/MP4 audio, one Undo/Redo/reopen, locks/crossfade/Stop/stale guards and320–1440px light/dark controls pass. Filter ringing remains inside original source duration. This is static tone shaping, not filter envelopes/modulation, bandpass/notch/shelf, a general modulation matrix, realistic singing or full Instrument Lab.",
         "Phase263: Optional filterLfo {waveform,clock,rate,depthOctaves,phase} adds source-clock sine/triangle cutoff movement through existing music.native.edit, manual controls and reviewed outer Vanessa. It requires a static toneFilter; free0.05-20Hz or existing beat periods, depth0-4 octaves and phase0<=degrees<360 must keep the whole downward sweep>=20Hz without clamping. Positive depth uses a continuous per-sample trapezoidal state-variable filter before existing saturation/LFO/end fade; no extra voices/table/tail. Absent/zero/reset preserves exact static RBJ PCM. Eleven new units, independent nodal PCM/Cayley stability and actual worker/WAV/MP4/Undo/reopen/locks/Stop/stale/10-layout proofs pass with no provider calls. Dense600s48kHz pad benchmark16.146s/RSS217333760 bytes is one host observation, not device certification. Filter envelopes/general modulation routing/SoundPrint/timbre transfer remain incomplete.",
-        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality."
+        "Phase264: Native Humanize now edits real source-note timing (0-30ms) and relative velocity gain (0-20%) through manual all/selected controls and reviewed outer Vanessa music.native.edit. An explicit1-80 ASCII seed and stable note/family IDs make the same original notes reproducible. Full flam/roll families share one feasible source-window offset and gain; partial selections refuse, silent notes stay silent, boundaries truncate variation without clipping. Pitches, lengths, source duration, MIDI, synthesis/modulation and timeline mixer remain independent. Reapplying changes the current notes again; Undo restores the previous take. Twelve new units and actual worker/PCM/MIDI/WAV/MP4/history/reopen/locks/Stop/stale/10-layout proofs pass with zero provider calls. Retained manual callbacks are scoped before worker creation. This is bounded native variation, not swing, recorded-audio performance correction, general expression lanes or guaranteed subjective musical quality.",
+        "Phase265: Native Swing now uses music.native.edit {operation:swing,beats:0.5|0.25,percent:50-75,noteIds?} for absolute source-clock offbeat placement;50 restores straight timing. Regular pair-grid anchors must share one existing ratio within1us rounding intervals. Mixed/humanized/irregular timing, partial flam/roll selections, source-end and voice-budget conflicts refuse atomically; no silent quantization, clipping or extra notes. Complete articulation families shift together. Pitches, lengths, velocities, source duration, literal order, modulation, MIDI and mixer remain. Manual and reviewed outer Vanessa share actual worker/source-parent/one-Undo/save;13 new units and actual PCM/MIDI/WAV/MP4/locks/Stop/stale/reopen/10-layout evidence exist. This is bounded native Swing, not general groove extraction, recorded-audio warping, live MIDI capture or full DAW parity."
       ]
     },
     {
@@ -735,12 +756,16 @@
         "tests/motion-composition-export-browser.cjs",
         "tests/export-fallback-browser.cjs",
         "tests/production-preflight-browser.cjs",
-        "tests/mp4-encoder-preflight-browser.cjs"
+        "tests/mp4-encoder-preflight-browser.cjs",
+        "tests/short-webm-export-browser.cjs",
+        "tests/browser-smoke.cjs",
+        "tests/export-qualification.test.cjs"
       ],
       "remaining": [
         "MP4 capture now verifies a real frame, requests frames explicitly, uses the start-call clock and avoids empty/timed MP4 fragments. Current decoded motion/audio, selected-range, portrait720p,1080p and45s checks are recorded in the18November phase report.",
         "Physical device720/1080/4K matrix, arbitrary codecs/large media, frame-accurate timing and4K/8K performance certification remain.",
-        "Unsupported cloud video providers and retired models must stay disabled until verified."
+        "Unsupported cloud video providers and retired models must stay disabled until verified.",
+        "Phase265 export verification: Cold native VPx startup reproduced outside the application could emit zero bytes before a short export ended. WebM now prefers VP8, warms only a disposable video clone for2200ms and verifies nonempty decoded dimensions before starting the requested range; the original capture stays live and the verified codec is pinned. The end-exclusive endpoint is not painted. Original unchanged smoke plus real0.5s/1s720p image/text/audio timing, decoded midpoint/final pixels and preparation-Cancel proof pass; no padding, format substitution or paid service. MP4 retains its separate qualification; device/codec variability and bounded stop/decode cancellation waits remain."
       ]
     },
     {
@@ -874,15 +899,22 @@
         "zorifi-privacy.js",
         "zorifi-terms.js",
         "scripts/check-secret-exposure.cjs",
-        "app.js"
+        "app.js",
+        "zorifi-ai-platform.js",
+        "zorifi-privacy-ui.js"
       ],
       "tests": [
         "tests/security-scan.test.cjs",
-        "tests/ai-create-isolation-browser.cjs"
+        "tests/ai-create-isolation-browser.cjs",
+        "tests/ai-media-history.test.cjs",
+        "tests/generation-archive-lifecycle.test.cjs",
+        "tests/ai-media-history-store-browser.cjs",
+        "tests/ai-media-history-browser.cjs"
       ],
       "remaining": [
         "Account-isolated history, opt-in capture, server credential patterns and original instrument provenance verified in bounded tests.",
-        "Exposed key revocation, external licensing/voice-consent verification, marketplace/royalty workflows and complete public white-label audit remain."
+        "Exposed key revocation, external licensing/voice-consent verification, marketplace/royalty workflows and complete public white-label audit remain.",
+        "Phase265: Inline PNG/JPEG/WebP and supported audio generation results can be kept as account-scoped Blob plus whitelisted job metadata in one on-device IndexedDB transaction. Limits32MiB/result,64MiB/account,120 media records and16384 metadata characters; Blob quotas use actual bytes and chunked decoding observes Stop. Durable archival/mirroring requires a captured nonempty persisted account ID matching the local user plus cloud/session/epoch guards; unavailable/null-session output can remain live without falsely claiming durable storage. Typed references, token-conditional deletion, a durable erasure epoch, exact project-copy ownership and independent managed URLs protect reuse/import/erase. Real PNG/WAV and locally encoded MP3 refresh/reuse/import/Undo/reopen/MP4, quota/CAS/corruption, session/storage failures and two-tab metadata/Blob erasure have focused evidence. Images are bounded to16Mi decoded pixels (JPEG header within1MiB), audio to600s. Other allowlisted codecs/devices remain uncertified. No remote archival downloads, inline video/nested media, cloud sync or recovery of discarded/deleted bytes. IDB-only history is not yet in the legacy Privacy metadata-download UI."
       ]
     },
     {
@@ -968,5 +1000,5 @@
     "Supported replacement model/project access, provider licensing and signed-in hosted/provider acceptance not verified.",
     "Prices and live charges not approved; Firebase stays Spark."
   ],
-  "latestTests": 958
+  "latestTests": 1002
 }

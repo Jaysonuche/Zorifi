@@ -1,6 +1,6 @@
 // Studio redesign refresh: reinstalling this worker refreshes the current release assets.
 // Verified editor upgrade; local projects and provider configuration are preserved.
-const CACHE = 'zorifi-v264-mask-morph-humanize-preview';
+const CACHE = 'zorifi-v265-swing-generation-history-preview';
 const CORE = [
   './zorifi-sample-peak-normalize.js?v=260',
   './zorifi-sample-peak-normalize.css?v=259',
@@ -12,10 +12,10 @@ const CORE = [
   './zorifi-production-preflight.js?v=255',
   './zorifi-production-preflight-workspace.js?v=255',
   './zorifi-production-preflight.css?v=254',
-  './zorifi-native-music.js?v=264',
-  './zorifi-native-music-worker.js?v=264',
-  './zorifi-native-music-workspace.js?v=264',
-  './zorifi-native-music.css?v=264',
+  './zorifi-native-music.js?v=265',
+  './zorifi-native-music-worker.js?v=265',
+  './zorifi-native-music-workspace.js?v=265',
+  './zorifi-native-music.css?v=265',
   "./zorifi-motion-graph.js?v=264",
   "./zorifi-motion-renderer.js?v=263",
   "./zorifi-motion-packs.js?v=250",
@@ -71,7 +71,7 @@ const CORE = [
   "./icons/zorifi-logo.jpeg?v=231",
   "./assets/vanessa-orb.webp?v=231",
   "./zorifi-theme.js?v=174",
-  "./styles.css?v=261&studio=8",
+  "./styles.css?v=265&studio=8",
   "./zorifi-touch-workspace.css?v=222",
   "./zorifi-template-feed.css?v=1",
   "./zorifi-vanessa-orb.css?v=231",
@@ -141,7 +141,7 @@ const CORE = [
   "./zorifi-compute-engine.js?v=170",
   "./zorifi-ai-provider.js?v=208",
   "./zorifi-local-companion.js?v=1",
-  "./zorifi-ai-platform.js?v=170",
+  "./zorifi-ai-platform.js?v=265",
   "./zorifi-scenes.js?v=239",
   "./zorifi-vanessa-actions.js?v=261",
   "./zorifi-creator-platform.js?v=250",
@@ -168,7 +168,7 @@ const CORE = [
   "./zorifi-privacy.js?v=1",
   "./zorifi-vanessa-listening.js?v=249",
   "./zorifi-photos.js?v=232",
-  "./app.js?v=261",
+  "./app.js?v=265",
   "./zorifi-app-settings.js?v=250",
   "./zorifi-google-connections.js?v=225",
   "./zorifi-google-integration.js?v=227",
@@ -181,7 +181,7 @@ const CORE = [
   "./zorifi-pocket-editor.js?v=236",
   "./zorifi-opening.js?v=231",
   "./zorifi-master-app.js?v=256",
-  "./zorifi-privacy-ui.js?v=228"
+  "./zorifi-privacy-ui.js?v=265"
 ];
 
 function usableAsset(request,response){

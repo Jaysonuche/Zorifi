@@ -241,6 +241,38 @@
     }
     assert(changed,'Humanization would not change these notes. No edit was applied.');
   }
+  const SWING_LIMITS=Object.freeze({beats:Object.freeze([.25,.5]),percentMin:50,percentMax:75,toleranceSeconds:.000001});
+  // Absolute offbeat placement on a source-BPM pair grid. A selected source
+  // must already have pair onsets and one regular offbeat ratio. This refuses
+  // expressive/irregular timing instead of silently quantizing it. One-us
+  // intervals account for native six-decimal source starts, not human timing.
+  // No hidden baseline or per-note metadata is stored; reapplying is a no-op.
+  function swingNotes(pattern,edit){
+    assert(Object.keys(edit).every(key=>['operation','beats','percent','noteIds'].includes(key)),'Use only beats, percent and optional noteIds for native swing.');
+    assert(SWING_LIMITS.beats.includes(edit.beats),'Choose an eighth-note (0.5 beats) or sixteenth-note (0.25 beats) swing grid.');
+    assert(finite(edit.percent)&&edit.percent>=SWING_LIMITS.percentMin&&edit.percent<=SWING_LIMITS.percentMax,'Native swing must be 50–75 percent; 50 percent is straight.');
+    const allIds=new Set(pattern.notes.map(note=>note.id)),wanted=edit.noteIds===undefined?allIds:new Set(Array.isArray(edit.noteIds)?edit.noteIds:[]);
+    assert(edit.noteIds===undefined||Array.isArray(edit.noteIds)&&edit.noteIds.length>0&&edit.noteIds.length<=30000&&wanted.size===edit.noteIds.length&&edit.noteIds.every(value=>typeof value==='string'&&allIds.has(value)),'Choose existing unique source note IDs for swing.');
+    assert(wanted.size>0,'Add or select source notes before setting swing.');
+    const families=new Map(pattern.notes.filter(note=>!note.drumStep).map(note=>[note.id,[note]]));
+    for(const note of pattern.notes)if(note.drumStep)families.get(note.drumStep.anchorId).push(note);
+    const groups=[...families.values()].filter(group=>group.some(note=>wanted.has(note.id)));
+    assert(groups.every(group=>group.every(note=>wanted.has(note.id))),'Select the complete drum articulation family, including its anchor and every flam or roll hit, before setting swing.');
+    const period=60/pattern.bpm*edit.beats*2,tolerance=SWING_LIMITS.toleranceSeconds,moves=[];
+    let commonLow=period*.5,commonHigh=period*.75,offbeats=0;
+    for(const group of groups){
+      const anchor=group[0],nearest=Math.round(anchor.start/period)*period;
+      if(Math.abs(anchor.start-nearest)<=tolerance)continue;
+      const origin=Math.floor(anchor.start/period)*period,phase=anchor.start-origin;
+      commonLow=Math.max(commonLow,phase-tolerance);commonHigh=Math.min(commonHigh,phase+tolerance);
+      assert(commonLow<=commonHigh+1e-12,'Swing needs regular grid-aligned notes with one current offbeat ratio. Select regular notes, or explicitly Quantize before setting swing.');
+      offbeats++;const requested=origin+period*edit.percent/100,delta=Math.abs(requested-anchor.start)<=tolerance?0:requested-anchor.start;
+      assert(group.every(note=>note.start+delta>=0&&note.start+delta+note.duration<=pattern.duration+1e-12),'The complete swung note or drum family would exceed its source duration. Shorten or select a different source note first.');
+      if(delta)moves.push({group,delta});
+    }
+    assert(offbeats&&moves.length,'These source notes already have the requested swing, or contain no offbeats. No edit was applied.');
+    for(const {group,delta}of moves)for(const note of group)note.start+=delta;
+  }
   function editPattern(source,edit){
     const p=validatePattern(source);assert(edit&&typeof edit.operation==='string','Choose a native note operation.');
     if(edit.operation==='lock'){assert(typeof edit.value==='boolean','Lock must be true or false.');p.locked=edit.value;return p;}
@@ -315,6 +347,7 @@
     else if(edit.operation==='transpose'){assert(Number.isInteger(edit.semitones)&&Math.abs(edit.semitones)<=24,'Transpose within two octaves.');for(const note of p.notes)if(edit.semitones)note.pitch=lockedPitch(p,note.pitch+edit.semitones);}
     else if(edit.operation==='quantize'){assert([.125,.25,.5,1].includes(edit.beats),'Choose a 1/32, 1/16, 1/8 or quarter-note grid.');const step=60/p.bpm*edit.beats;for(const note of p.notes){delete note.drumStep;note.start=Math.min(p.duration-.005,Math.max(0,Math.round(note.start/step)*step));note.duration=Math.min(note.duration,p.duration-note.start);}}
     else if(edit.operation==='humanize')humanizeNotes(p,edit);
+    else if(edit.operation==='swing')swingNotes(p,edit);
     else if(edit.operation==='step'){
       assert(Object.keys(edit).every(key=>['operation','steps','bar','pitch','index','enabled','velocity','articulation','hits'].includes(key)),'Unsupported drum step property.');
       const grid=drumGrid(p,edit);assert(Number.isInteger(edit.index)&&edit.index>=0&&edit.index<grid.steps,'Choose an existing drum step.');
@@ -446,5 +479,5 @@
     // References and a portable snapshot derived from the real timeline; never a second mutable store.
     return {schema:BLUEPRINT,...clone(metadata),tracks:clips.map(c=>({clipId:c.id,assetId:c.mediaId,track:c.track,start:c.start,duration:c.duration,sourceStart:c.sourceStart||0,pattern:validatePattern(c.musicPattern)}))};
   }
-  return {SCHEMA,BLUEPRINT,INSTRUMENTS,NOTES,SCALES,CHORDS,LFO_BEATS,compose,validatePattern,drumGrid,pianoRollGrid,pianoRollEdit,stepPitch,editPattern,renderWav,parseMidi,midiFile,blueprintFromProject};
+  return {SCHEMA,BLUEPRINT,INSTRUMENTS,NOTES,SCALES,CHORDS,LFO_BEATS,SWING_LIMITS,compose,validatePattern,drumGrid,pianoRollGrid,pianoRollEdit,stepPitch,editPattern,renderWav,parseMidi,midiFile,blueprintFromProject};
 });
