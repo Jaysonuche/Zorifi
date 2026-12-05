@@ -1,6 +1,6 @@
 ZORIFI ULTIMATE - PHASE 265 VERIFIED IMPLEMENTATION
 5 December 2026 | Native Swing and durable on-device generation history
-Master specification remains PARTIAL. Local verification complete; hosting receipt follows.
+Master specification remains PARTIAL. Local verification and protected runtime build verified; public baseline unchanged.
 
 Continues codex/vanessa-openai-production from b09bb2190dffdd7bd549aeec828dd537bf974206.
 Existing editor state, 51 tools, local projects/media, history and Undo/Redo remain.
@@ -161,7 +161,8 @@ statuses,1673 raw IDs/source/line/section/text records and five original source
 hashes match baselineb09bb219. Stale area7 blanket-history gaps now describe
 the bounded delivered workflow and remaining video/cloud/codec/recovery gaps.
 Authoritative full matrix: artifacts/continuation-265-regression-results.json.
-Commit, push and observed hosting results are appended after publication.
+Observed runtime publication is recorded below; documentation deployment is
+observed separately.
 All40 areas and1673 original source rows/five hashes remain the audit basis.
 No blanket completion claim is made. Only independently verified bounded items
 will advance toPartial; broader research/provider/finance/device gaps remain.
@@ -179,3 +180,11 @@ copies remain in the old project store. Older builds cannot reuse or erase the
 new saved-generation store and may render its descriptors as unavailable. Use
 the new History controls to manage those records before rollback if required;
 do not silently delete them. The1December312-page PDF stays its dated snapshot.
+
+OBSERVED PROTECTED RUNTIME RELEASE - 5 DECEMBER 2026
+Runtime b811513b068d7ffff47ca7625a83585e5bbc57fe committed/pushed; protected Vercel build status success: https://vercel.com/zorifi/zorifi/DKfV5TTv69BdKhWBRdcd7tJwciCe. Protected metadata302; public200 and unchanged3.47.0 Beta/aa2f9e77a2f92cf8298a3b77e05c40b84c53bbcb. No authentication bypass, full signed-in hosted acceptance, public promotion or paid activation.
+Draft PR1 remains open/unmerged: https://github.com/Jaysonuche/Zorifi/pull/1 .
+Local runtime remains the same26-file verified fingerprint after commit/push.
+The only owner workspace change excluded from the runtime commit is README.md.
+No new paid services, live charge or Firebase upgrade. Documentation-only
+commit and its hosting status are recorded in the final ignored release receipt.
